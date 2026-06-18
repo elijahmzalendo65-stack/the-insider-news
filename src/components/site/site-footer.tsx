@@ -25,7 +25,7 @@ export function SiteFooter() {
             </li>
             {CATEGORIES.map((c) => (
               <li key={c.slug}>
-                <Link to={`/${c.slug}`} className="text-ink-foreground/80 hover:text-primary">
+                <Link to={c.to} className="text-ink-foreground/80 hover:text-primary">
                   {c.label}
                 </Link>
               </li>
