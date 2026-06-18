@@ -9,11 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TechnologyRouteImport } from './routes/technology'
+import { Route as SportsRouteImport } from './routes/sports'
 import { Route as PoliticsRouteImport } from './routes/politics'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicSetupAdminRouteImport } from './routes/api/public/setup-admin'
 
+const TechnologyRoute = TechnologyRouteImport.update({
+  id: '/technology',
+  path: '/technology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SportsRoute = SportsRouteImport.update({
+  id: '/sports',
+  path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoliticsRoute = PoliticsRouteImport.update({
   id: '/politics',
   path: '/politics',
@@ -39,12 +51,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
+  '/sports': typeof SportsRoute
+  '/technology': typeof TechnologyRoute
   '/api/public/setup-admin': typeof ApiPublicSetupAdminRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
+  '/sports': typeof SportsRoute
+  '/technology': typeof TechnologyRoute
   '/api/public/setup-admin': typeof ApiPublicSetupAdminRoute
 }
 export interface FileRoutesById {
@@ -52,25 +68,62 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
+  '/sports': typeof SportsRoute
+  '/technology': typeof TechnologyRoute
   '/api/public/setup-admin': typeof ApiPublicSetupAdminRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/business' | '/politics' | '/api/public/setup-admin'
+  fullPaths:
+    | '/'
+    | '/business'
+    | '/politics'
+    | '/sports'
+    | '/technology'
+    | '/api/public/setup-admin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/business' | '/politics' | '/api/public/setup-admin'
-  id: '__root__' | '/' | '/business' | '/politics' | '/api/public/setup-admin'
+  to:
+    | '/'
+    | '/business'
+    | '/politics'
+    | '/sports'
+    | '/technology'
+    | '/api/public/setup-admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/business'
+    | '/politics'
+    | '/sports'
+    | '/technology'
+    | '/api/public/setup-admin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BusinessRoute: typeof BusinessRoute
   PoliticsRoute: typeof PoliticsRoute
+  SportsRoute: typeof SportsRoute
+  TechnologyRoute: typeof TechnologyRoute
   ApiPublicSetupAdminRoute: typeof ApiPublicSetupAdminRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/technology': {
+      id: '/technology'
+      path: '/technology'
+      fullPath: '/technology'
+      preLoaderRoute: typeof TechnologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sports': {
+      id: '/sports'
+      path: '/sports'
+      fullPath: '/sports'
+      preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/politics': {
       id: '/politics'
       path: '/politics'
@@ -106,6 +159,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BusinessRoute: BusinessRoute,
   PoliticsRoute: PoliticsRoute,
+  SportsRoute: SportsRoute,
+  TechnologyRoute: TechnologyRoute,
   ApiPublicSetupAdminRoute: ApiPublicSetupAdminRoute,
 }
 export const routeTree = rootRouteImport
