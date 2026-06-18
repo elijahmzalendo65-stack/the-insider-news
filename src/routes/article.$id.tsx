@@ -70,7 +70,7 @@ function ArticlePage() {
     <SiteLayout>
       <article className="mx-auto max-w-3xl px-4 py-8">
         <Link
-          to={`/${article.category}`}
+          to={categoryPath(article.category)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
         >
           <ArrowLeft className="size-4" /> Back to {cat.label}
