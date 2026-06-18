@@ -105,7 +105,7 @@ function NavItem({
   children,
   exact,
 }: {
-  to: string;
+  to: NavPath;
   children: React.ReactNode;
   exact?: boolean;
 }) {
