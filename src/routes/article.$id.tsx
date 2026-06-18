@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { ArrowLeft, Flame } from "lucide-react";
 import { fetchArticle, fetchByCategory, recordView } from "@/lib/news";
-import { CATEGORY_MAP, REGION_LABEL } from "@/lib/categories";
+import { CATEGORY_MAP, REGION_LABEL, categoryPath } from "@/lib/categories";
 import { SiteLayout } from "@/components/site/site-layout";
 import { RelativeTime } from "@/components/site/relative-time";
 import { ArticleCard } from "@/components/site/article-card";
