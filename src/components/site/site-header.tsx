@@ -130,7 +130,7 @@ function MobileItem({
   children,
   onClick,
 }: {
-  to: string;
+  to: NavPath;
   children: React.ReactNode;
   onClick: () => void;
 }) {
