@@ -1,29 +1,265 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Search, ArrowRight, Newspaper } from "lucide-react";
+import { fetchLatest, type Article } from "@/lib/news";
+import { CATEGORY_MAP, REGION_LABEL } from "@/lib/categories";
+import { SiteLayout } from "@/components/site/site-layout";
+import { ArticleCard } from "@/components/site/article-card";
+import { RelativeTime } from "@/components/site/relative-time";
+import newspaperHero from "@/assets/newspaper-hero.jpg";
+import placeholder from "@/assets/article-placeholder.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "The Insider — Breaking News from Africa & the World" },
+      {
+        name: "description",
+        content:
+          "The Insider delivers breaking news, politics, business, technology and sports from Africa and around the world.",
+      },
+      { property: "og:title", content: "The Insider — Breaking News" },
+      {
+        property: "og:description",
+        content: "Breaking news, trusted reporting and bold storytelling.",
+      },
     ],
   }),
-  component: Index,
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
+  const { data: articles = [], isLoading } = useQuery({
+    queryKey: ["articles", "latest"],
+    queryFn: () => fetchLatest(30),
+  });
+
+  const featured = articles.find((a) => a.is_featured) ?? articles[0];
+  const rest = articles.filter((a) => a.id !== featured?.id);
+  const headlines = rest.slice(0, 5);
+  const latest = rest.slice(0, 9);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+    <SiteLayout>
+      <HeroSearch />
+
+      <div className="mx-auto max-w-6xl px-4">
+        {isLoading ? (
+          <LoadingState />
+        ) : articles.length === 0 ? (
+          <EmptyNewsroom />
+        ) : (
+          <>
+            {/* Featured + headlines */}
+            <section className="grid gap-6 py-8 lg:grid-cols-[1.6fr_1fr]">
+              {featured && <FeaturedArticle article={featured} />}
+              <div className="rounded-lg border border-border bg-card p-5">
+                <SectionTitle small>Top Headlines</SectionTitle>
+                <div className="mt-4 space-y-4">
+                  {headlines.map((a) => (
+                    <ArticleCard key={a.id} article={a} variant="compact" />
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Newspaper feature strip */}
+            <NewspaperStrip articles={rest.slice(0, 4)} />
+
+            {/* Latest grid */}
+            <section className="py-10">
+              <SectionTitle>Latest News</SectionTitle>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {latest.map((a) => (
+                  <ArticleCard key={a.id} article={a} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+      </div>
+    </SiteLayout>
+  );
+}
+
+function HeroSearch() {
+  const [q, setQ] = useState("");
+  const navigate = useNavigate();
+  return (
+    <section className="bg-ink text-ink-foreground">
+      <div className="mx-auto max-w-3xl px-4 py-12 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">
+          Stay Informed
+        </p>
+        <h1 className="mt-3 font-display text-3xl font-black leading-tight sm:text-5xl">
+          The story behind the headline.
+        </h1>
+        <p className="mt-3 text-ink-foreground/70">
+          Search breaking news across politics, business, technology and sports.
+        </p>
+        <form
+          className="mx-auto mt-6 flex max-w-xl items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            navigate({ to: "/search", search: { q } });
+          }}
+        >
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-foreground/50" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search the kind of news you want…"
+              className="w-full rounded-full border border-white/15 bg-white/5 py-3 pl-12 pr-4 text-ink-foreground placeholder:text-ink-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+          <button
+            type="submit"
+            className="rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Search
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function FeaturedArticle({ article }: { article: Article }) {
+  return (
+    <article className="group relative overflow-hidden rounded-xl">
+      <Link to="/article/$id" params={{ id: article.id }} className="block">
+        <div className="aspect-[16/9] overflow-hidden">
+          <img
+            src={article.image_url || placeholder}
+            alt={article.title}
+            width={1024}
+            height={576}
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+          <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest">
+            <span className="rounded bg-primary px-2 py-0.5">
+              {CATEGORY_MAP[article.category].label}
+            </span>
+            <span>{REGION_LABEL[article.region]}</span>
+          </div>
+          <h2 className="mt-3 font-display text-2xl font-black leading-tight sm:text-3xl">
+            {article.title}
+          </h2>
+          {article.excerpt && (
+            <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-white/80">{article.excerpt}</p>
+          )}
+          <RelativeTime
+            date={article.published_at}
+            className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-white/90"
+          />
+        </div>
+      </Link>
+    </article>
+  );
+}
+
+function NewspaperStrip({ articles }: { articles: Article[] }) {
+  if (articles.length === 0) return null;
+  return (
+    <section className="overflow-hidden rounded-xl bg-ink text-ink-foreground">
+      <div className="grid gap-6 md:grid-cols-[45%_1fr]">
+        <div className="relative min-h-48">
+          <img
+            src={newspaperHero}
+            alt="The Insider newspaper"
+            loading="lazy"
+            className="size-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink md:to-ink" />
+        </div>
+        <div className="flex flex-col justify-center gap-4 p-6">
+          <div className="flex items-center gap-2 text-primary">
+            <Newspaper className="size-5" />
+            <span className="text-xs font-bold uppercase tracking-[0.3em]">From the Press</span>
+          </div>
+          <ul className="divide-y divide-white/10">
+            {articles.map((a, i) => (
+              <li key={a.id} className="py-3">
+                <Link
+                  to="/article/$id"
+                  params={{ id: a.id }}
+                  className="group flex items-start gap-3"
+                >
+                  <span className="font-display text-2xl font-black text-primary/80">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-bold leading-snug group-hover:text-primary">
+                      {a.title}
+                    </h3>
+                    <RelativeTime
+                      date={a.published_at}
+                      className="text-xs text-ink-foreground/60"
+                    />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SectionTitle({
+  children,
+  small,
+}: {
+  children: React.ReactNode;
+  small?: boolean;
+}) {
+  return (
+    <h2
+      className={`flex items-center gap-3 font-display font-black ${small ? "text-lg" : "text-2xl"}`}
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+      <span className="h-6 w-1.5 rounded bg-primary" />
+      {children}
+    </h2>
+  );
+}
+
+function LoadingState() {
+  return (
+    <div className="grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <div key={i} className="animate-pulse rounded-lg border border-border bg-card">
+          <div className="aspect-[16/10] rounded-t-lg bg-muted" />
+          <div className="space-y-2 p-4">
+            <div className="h-3 w-20 rounded bg-muted" />
+            <div className="h-5 w-full rounded bg-muted" />
+            <div className="h-5 w-2/3 rounded bg-muted" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function EmptyNewsroom() {
+  return (
+    <div className="flex flex-col items-center gap-4 py-24 text-center">
+      <Newspaper className="size-12 text-muted-foreground" />
+      <h2 className="font-display text-2xl font-bold">No stories published yet</h2>
+      <p className="max-w-md text-muted-foreground">
+        The Insider newsroom is just getting started. Check back soon for breaking news.
+      </p>
+      <Link
+        to="/auth"
+        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+      >
+        Admin Login <ArrowRight className="size-4" />
+      </Link>
     </div>
   );
 }
