@@ -438,7 +438,9 @@ function Traffic() {
       for (const v of views) {
         const k = new Date(v.viewed_at);
         k.setHours(0, 0, 0, 0);
-        if (k.toDateString() === day.key) (row[v.category] as number)++;
+        if (k.toDateString() === day.key) {
+          row[v.category] = ((row[v.category] as number) || 0) + 1;
+        }
       }
       return row;
     });
