@@ -82,7 +82,7 @@ export function SiteHeader() {
               Home
             </MobileItem>
             {CATEGORIES.map((c) => (
-              <MobileItem key={c.slug} to={`/${c.slug}`} onClick={() => setOpen(false)}>
+              <MobileItem key={c.slug} to={c.to} onClick={() => setOpen(false)}>
                 {c.label}
               </MobileItem>
             ))}
