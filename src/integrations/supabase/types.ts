@@ -14,16 +14,118 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      article_views: {
+        Row: {
+          article_id: string
+          category: Database["public"]["Enums"]["news_category"]
+          id: string
+          viewed_at: string
+        }
+        Insert: {
+          article_id: string
+          category: Database["public"]["Enums"]["news_category"]
+          id?: string
+          viewed_at?: string
+        }
+        Update: {
+          article_id?: string
+          category?: Database["public"]["Enums"]["news_category"]
+          id?: string
+          viewed_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_views_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      articles: {
+        Row: {
+          category: Database["public"]["Enums"]["news_category"]
+          content: string
+          created_at: string
+          excerpt: string | null
+          id: string
+          image_url: string | null
+          is_featured: boolean
+          is_trending: boolean
+          published_at: string
+          region: Database["public"]["Enums"]["news_region"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category: Database["public"]["Enums"]["news_category"]
+          content: string
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean
+          is_trending?: boolean
+          published_at?: string
+          region?: Database["public"]["Enums"]["news_region"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["news_category"]
+          content?: string
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean
+          is_trending?: boolean
+          published_at?: string
+          region?: Database["public"]["Enums"]["news_region"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
+      news_category: "politics" | "business" | "technology" | "sports"
+      news_region: "africa" | "world"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +252,10 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+      news_category: ["politics", "business", "technology", "sports"],
+      news_region: ["africa", "world"],
+    },
   },
 } as const
