@@ -14,6 +14,7 @@ import { Route as SportsRouteImport } from './routes/sports'
 import { Route as PoliticsRouteImport } from './routes/politics'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArticleIdRouteImport } from './routes/article.$id'
 import { Route as ApiPublicSetupAdminRouteImport } from './routes/api/public/setup-admin'
 
 const TechnologyRoute = TechnologyRouteImport.update({
@@ -41,6 +42,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticleIdRoute = ArticleIdRouteImport.update({
+  id: '/article/$id',
+  path: '/article/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSetupAdminRoute = ApiPublicSetupAdminRouteImport.update({
   id: '/api/public/setup-admin',
   path: '/api/public/setup-admin',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/politics': typeof PoliticsRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
+  '/article/$id': typeof ArticleIdRoute
   '/api/public/setup-admin': typeof ApiPublicSetupAdminRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/politics': typeof PoliticsRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
+  '/article/$id': typeof ArticleIdRoute
   '/api/public/setup-admin': typeof ApiPublicSetupAdminRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/politics': typeof PoliticsRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
+  '/article/$id': typeof ArticleIdRoute
   '/api/public/setup-admin': typeof ApiPublicSetupAdminRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/politics'
     | '/sports'
     | '/technology'
+    | '/article/$id'
     | '/api/public/setup-admin'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/politics'
     | '/sports'
     | '/technology'
+    | '/article/$id'
     | '/api/public/setup-admin'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/politics'
     | '/sports'
     | '/technology'
+    | '/article/$id'
     | '/api/public/setup-admin'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   PoliticsRoute: typeof PoliticsRoute
   SportsRoute: typeof SportsRoute
   TechnologyRoute: typeof TechnologyRoute
+  ArticleIdRoute: typeof ArticleIdRoute
   ApiPublicSetupAdminRoute: typeof ApiPublicSetupAdminRoute
 }
 
@@ -145,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/article/$id': {
+      id: '/article/$id'
+      path: '/article/$id'
+      fullPath: '/article/$id'
+      preLoaderRoute: typeof ArticleIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/setup-admin': {
       id: '/api/public/setup-admin'
       path: '/api/public/setup-admin'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticsRoute: PoliticsRoute,
   SportsRoute: SportsRoute,
   TechnologyRoute: TechnologyRoute,
+  ArticleIdRoute: ArticleIdRoute,
   ApiPublicSetupAdminRoute: ApiPublicSetupAdminRoute,
 }
 export const routeTree = rootRouteImport
