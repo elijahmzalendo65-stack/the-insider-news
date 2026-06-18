@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as SportsRouteImport } from './routes/sports'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as PoliticsRouteImport } from './routes/politics'
 import { Route as BusinessRouteImport } from './routes/business'
@@ -28,6 +29,11 @@ const TechnologyRoute = TechnologyRouteImport.update({
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
   '/article/$id': typeof ArticleIdRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
   '/article/$id': typeof ArticleIdRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
   '/article/$id': typeof ArticleIdRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/politics'
     | '/search'
+    | '/sitemap.xml'
     | '/sports'
     | '/technology'
     | '/article/$id'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/politics'
     | '/search'
+    | '/sitemap.xml'
     | '/sports'
     | '/technology'
     | '/article/$id'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/politics'
     | '/search'
+    | '/sitemap.xml'
     | '/sports'
     | '/technology'
     | '/article/$id'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   BusinessRoute: typeof BusinessRoute
   PoliticsRoute: typeof PoliticsRoute
   SearchRoute: typeof SearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SportsRoute: typeof SportsRoute
   TechnologyRoute: typeof TechnologyRoute
   ArticleIdRoute: typeof ArticleIdRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/sports'
       fullPath: '/sports'
       preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessRoute: BusinessRoute,
   PoliticsRoute: PoliticsRoute,
   SearchRoute: SearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SportsRoute: SportsRoute,
   TechnologyRoute: TechnologyRoute,
   ArticleIdRoute: ArticleIdRoute,
