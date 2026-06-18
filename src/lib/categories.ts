@@ -14,24 +14,28 @@ export interface CategoryMeta {
 export const CATEGORIES: CategoryMeta[] = [
   {
     slug: "politics",
+    to: "/politics",
     label: "Politics",
     tagline: "Power, policy & the people",
     blurb: "The latest political developments and trending stories across Africa and the world.",
   },
   {
     slug: "business",
+    to: "/business",
     label: "Business",
     tagline: "Markets, money & movers",
     blurb: "Business and economy headlines shaping Africa and the global market.",
   },
   {
     slug: "technology",
+    to: "/technology",
     label: "Technology",
     tagline: "Innovation & the future",
     blurb: "Technology breakthroughs and digital trends from Africa and around the world.",
   },
   {
     slug: "sports",
+    to: "/sports",
     label: "Sports",
     tagline: "The thrill of the game",
     blurb: "Sports headlines and results from African and international competition.",
