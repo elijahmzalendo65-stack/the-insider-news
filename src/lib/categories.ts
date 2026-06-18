@@ -1,8 +1,11 @@
 export type CategorySlug = "politics" | "business" | "technology" | "sports";
 export type Region = "africa" | "world";
 
+export type CategoryPath = "/politics" | "/business" | "/technology" | "/sports";
+
 export interface CategoryMeta {
   slug: CategorySlug;
+  to: CategoryPath;
   label: string;
   tagline: string;
   blurb: string;
