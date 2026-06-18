@@ -114,7 +114,7 @@ function AdminPage() {
 function useNavigateGuard(loading: boolean, session: unknown, isAdmin: boolean) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  useMemo(() => {
+  useEffect(() => {
     if (!loading && (!session || !isAdmin)) {
       navigate({ to: "/auth", replace: true });
     }
