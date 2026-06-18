@@ -57,7 +57,7 @@ export function SiteHeader() {
             Home
           </NavItem>
           {CATEGORIES.map((c) => (
-            <NavItem key={c.slug} to={`/${c.slug}`}>
+            <NavItem key={c.slug} to={c.to}>
               {c.label}
             </NavItem>
           ))}
