@@ -46,6 +46,10 @@ export const CATEGORY_MAP: Record<CategorySlug, CategoryMeta> = Object.fromEntri
   CATEGORIES.map((c) => [c.slug, c]),
 ) as Record<CategorySlug, CategoryMeta>;
 
+export function categoryPath(slug: CategorySlug): CategoryPath {
+  return CATEGORY_MAP[slug].to;
+}
+
 export const REGION_LABEL: Record<Region, string> = {
   africa: "Africa",
   world: "World",
