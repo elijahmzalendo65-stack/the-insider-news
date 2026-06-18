@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as SportsRouteImport } from './routes/sports'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as PoliticsRouteImport } from './routes/politics'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as IndexRouteImport } from './routes/index'
@@ -25,6 +26,11 @@ const TechnologyRoute = TechnologyRouteImport.update({
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoliticsRoute = PoliticsRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
+  '/search': typeof SearchRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
   '/article/$id': typeof ArticleIdRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
+  '/search': typeof SearchRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
   '/article/$id': typeof ArticleIdRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/business': typeof BusinessRoute
   '/politics': typeof PoliticsRoute
+  '/search': typeof SearchRoute
   '/sports': typeof SportsRoute
   '/technology': typeof TechnologyRoute
   '/article/$id': typeof ArticleIdRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/business'
     | '/politics'
+    | '/search'
     | '/sports'
     | '/technology'
     | '/article/$id'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/business'
     | '/politics'
+    | '/search'
     | '/sports'
     | '/technology'
     | '/article/$id'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/business'
     | '/politics'
+    | '/search'
     | '/sports'
     | '/technology'
     | '/article/$id'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BusinessRoute: typeof BusinessRoute
   PoliticsRoute: typeof PoliticsRoute
+  SearchRoute: typeof SearchRoute
   SportsRoute: typeof SportsRoute
   TechnologyRoute: typeof TechnologyRoute
   ArticleIdRoute: typeof ArticleIdRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/sports'
       fullPath: '/sports'
       preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/politics': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BusinessRoute: BusinessRoute,
   PoliticsRoute: PoliticsRoute,
+  SearchRoute: SearchRoute,
   SportsRoute: SportsRoute,
   TechnologyRoute: TechnologyRoute,
   ArticleIdRoute: ArticleIdRoute,
