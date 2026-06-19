@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Search, ArrowRight, Newspaper, Flame } from "lucide-react";
+import { Search, Newspaper, Flame } from "lucide-react";
 import { fetchLatest, recordPageView, articleThumb, type Article } from "@/lib/news";
 import { CATEGORY_MAP } from "@/lib/categories";
 import { SiteLayout } from "@/components/site/site-layout";
