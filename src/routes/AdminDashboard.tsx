@@ -477,7 +477,7 @@ function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryC
               ) : (
                 <textarea
                   value={b.text}
-                  onChange={(e) => updateBlock(b.id, { text: e.target.value } as Partial<EditorBlock>)}
+                  onChange={(e) => updateBlock(b.id, { text: e.target.value })}
                   rows={6}
                   placeholder="Write the full news illustration / explanation here…"
                   className="w-full resize-y rounded-md border border-input bg-background px-3 py-2.5 leading-relaxed focus:border-primary focus:outline-none"
