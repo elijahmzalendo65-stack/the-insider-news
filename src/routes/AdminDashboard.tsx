@@ -312,7 +312,7 @@ function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryC
     onError: (e) => toast.error(e instanceof Error ? e.message : "Failed to publish"),
   });
 
-  function updateBlock(id: string, patch: Partial<EditorBlock>) {
+  function updateBlock(id: string, patch: EditorPatch) {
     setBlocks((prev) => prev.map((b) => (b.id === id ? ({ ...b, ...patch } as EditorBlock) : b)));
   }
   function removeBlock(id: string) {
