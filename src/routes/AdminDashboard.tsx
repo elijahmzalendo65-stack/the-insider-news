@@ -337,12 +337,12 @@ function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryC
 
   async function onFile(id: string, file: File | null) {
     if (!file) return;
-    updateBlock(id, { uploading: true } as Partial<EditorBlock>);
+    updateBlock(id, { uploading: true });
     try {
       const media = await uploadMedia(file);
-      updateBlock(id, { kind: media.kind, url: media.url, uploading: false } as Partial<EditorBlock>);
+      updateBlock(id, { kind: media.kind, url: media.url, uploading: false });
     } catch (err) {
-      updateBlock(id, { uploading: false } as Partial<EditorBlock>);
+      updateBlock(id, { uploading: false });
       toast.error(err instanceof Error ? err.message : "Upload failed");
     }
   }
