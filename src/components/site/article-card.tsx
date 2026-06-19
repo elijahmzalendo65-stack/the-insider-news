@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Flame } from "lucide-react";
-import type { Article } from "@/lib/news";
-import { CATEGORY_MAP, REGION_LABEL } from "@/lib/categories";
+import { articleThumb, type Article } from "@/lib/news";
+import { CATEGORY_MAP } from "@/lib/categories";
 import { RelativeTime } from "./relative-time";
+import { MediaFrame } from "./media-frame";
 import placeholder from "@/assets/article-placeholder.jpg";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +13,7 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article, variant = "default" }: ArticleCardProps) {
-  const cat = CATEGORY_MAP[article.category];
-  const img = article.image_url || placeholder;
+  const img = articleThumb(article) || placeholder;
 
   if (variant === "compact") {
     return (
@@ -54,11 +54,13 @@ export function ArticleCard({ article, variant = "default" }: ArticleCardProps) 
           params={{ id: article.id }}
           className="relative aspect-[16/10] overflow-hidden sm:aspect-auto"
         >
-          <img
+          <MediaFrame
             src={img}
+            kind="image"
             alt={article.title}
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="size-full"
+            mediaClassName="transition-transform duration-500 group-hover:scale-105"
+            badge="sm"
           />
           {article.is_trending && <TrendingBadge />}
         </Link>
@@ -88,11 +90,13 @@ export function ArticleCard({ article, variant = "default" }: ArticleCardProps) 
         params={{ id: article.id }}
         className="relative aspect-[16/10] overflow-hidden"
       >
-        <img
+        <MediaFrame
           src={img}
+          kind="image"
           alt={article.title}
-          loading="lazy"
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="size-full"
+          mediaClassName="transition-transform duration-500 group-hover:scale-105"
+          badge="sm"
         />
         {article.is_trending && <TrendingBadge />}
       </Link>
@@ -119,8 +123,6 @@ function CategoryTag({ article }: { article: Article }) {
   return (
     <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest">
       <span className="text-primary">{CATEGORY_MAP[article.category].label}</span>
-      <span className="text-muted-foreground">·</span>
-      <span className="text-muted-foreground">{REGION_LABEL[article.region]}</span>
     </div>
   );
 }
@@ -129,7 +131,7 @@ function TrendingBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "absolute left-3 top-3 flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[0.65rem] font-black uppercase tracking-wide text-gold-foreground shadow",
+        "absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[0.65rem] font-black uppercase tracking-wide text-gold-foreground shadow",
         className,
       )}
     >
