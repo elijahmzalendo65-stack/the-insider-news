@@ -45,6 +45,7 @@ export type Database = {
       }
       articles: {
         Row: {
+          blocks: Json
           category: Database["public"]["Enums"]["news_category"]
           content: string
           created_at: string
@@ -59,6 +60,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          blocks?: Json
           category: Database["public"]["Enums"]["news_category"]
           content: string
           created_at?: string
@@ -73,6 +75,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          blocks?: Json
           category?: Database["public"]["Enums"]["news_category"]
           content?: string
           created_at?: string
@@ -85,6 +88,24 @@ export type Database = {
           region?: Database["public"]["Enums"]["news_region"]
           title?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      page_views: {
+        Row: {
+          id: string
+          page: string
+          viewed_at: string
+        }
+        Insert: {
+          id?: string
+          page: string
+          viewed_at?: string
+        }
+        Update: {
+          id?: string
+          page?: string
+          viewed_at?: string
         }
         Relationships: []
       }
