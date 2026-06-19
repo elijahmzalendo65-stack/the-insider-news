@@ -86,14 +86,8 @@ export function SiteHeader() {
                 {c.label}
               </MobileItem>
             ))}
-            <Link
-              to="/auth"
-              onClick={() => setOpen(false)}
-              className="mt-1 flex items-center gap-2 rounded-md px-3 py-2 text-sm text-ink-foreground/70"
-            >
-              <ShieldCheck className="size-4" /> Admin
-            </Link>
           </div>
+
         </nav>
       )}
     </header>
