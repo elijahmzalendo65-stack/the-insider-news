@@ -247,9 +247,16 @@ function TabButton({
 
 /* ---------------- Block editor ---------------- */
 
-type EditorBlock =
-  | { id: string; type: "text"; text: string }
-  | { id: string; type: "media"; kind: MediaKind; url: string; uploading: boolean };
+type TextEditorBlock = { id: string; type: "text"; text: string };
+type MediaEditorBlock = {
+  id: string;
+  type: "media";
+  kind: MediaKind;
+  url: string;
+  uploading: boolean;
+};
+type EditorBlock = TextEditorBlock | MediaEditorBlock;
+type EditorPatch = Partial<TextEditorBlock> & Partial<MediaEditorBlock>;
 
 function uid() {
   return crypto.randomUUID();
