@@ -2,11 +2,19 @@ import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { ArrowLeft, Flame } from "lucide-react";
-import { fetchArticle, fetchByCategory, recordView } from "@/lib/news";
-import { CATEGORY_MAP, REGION_LABEL, categoryPath } from "@/lib/categories";
+import {
+  fetchArticle,
+  fetchByCategory,
+  recordView,
+  recordPageView,
+  articleBlocks,
+  type Article,
+} from "@/lib/news";
+import { CATEGORY_MAP, categoryPath } from "@/lib/categories";
 import { SiteLayout } from "@/components/site/site-layout";
 import { RelativeTime } from "@/components/site/relative-time";
 import { ArticleCard } from "@/components/site/article-card";
+import { MediaFrame } from "@/components/site/media-frame";
 import placeholder from "@/assets/article-placeholder.jpg";
 
 export const Route = createFileRoute("/article/$id")({
@@ -30,6 +38,7 @@ function ArticlePage() {
     if (article && recorded.current !== article.id) {
       recorded.current = article.id;
       recordView({ id: article.id, category: article.category });
+      recordPageView(article.category);
     }
   }, [article]);
 
@@ -80,7 +89,6 @@ function ArticlePage() {
           <span className="rounded bg-primary px-2 py-0.5 text-primary-foreground">
             {cat.label}
           </span>
-          <span className="text-muted-foreground">{REGION_LABEL[article.region]}</span>
           {article.is_trending && (
             <span className="flex items-center gap-1 rounded bg-gold px-2 py-0.5 text-gold-foreground">
               <Flame className="size-3" /> Trending
@@ -88,6 +96,7 @@ function ArticlePage() {
           )}
         </div>
 
+        {/* Headline — always bold */}
         <h1 className="mt-3 font-display text-3xl font-black leading-tight sm:text-4xl">
           {article.title}
         </h1>
@@ -100,27 +109,13 @@ function ArticlePage() {
           />
         </div>
 
-        <img
-          src={article.image_url || placeholder}
-          alt={article.title}
-          width={1024}
-          height={576}
-          className="mt-6 aspect-[16/9] w-full rounded-lg object-cover"
-        />
-
         {article.excerpt && (
           <p className="mt-6 font-display text-xl font-medium italic text-foreground/80">
             {article.excerpt}
           </p>
         )}
 
-        <div className="prose-insider mt-6 space-y-4 text-lg leading-relaxed text-foreground/90">
-          {article.content.split(/\n{2,}/).map((para, i) => (
-            <p key={i} className="whitespace-pre-line">
-              {para}
-            </p>
-          ))}
-        </div>
+        <ArticleBody article={article} />
       </article>
 
       {more.length > 0 && (
@@ -137,6 +132,57 @@ function ArticlePage() {
         </section>
       )}
     </SiteLayout>
+  );
+}
+
+function ArticleBody({ article }: { article: Article }) {
+  const blocks = articleBlocks(article);
+
+  // New multi-block stories.
+  if (blocks.length > 0) {
+    return (
+      <div className="mt-6 space-y-6">
+        {blocks.map((b, i) =>
+          b.type === "media" ? (
+            <MediaFrame
+              key={i}
+              src={b.url}
+              kind={b.kind}
+              alt={article.title}
+              className="w-full rounded-lg"
+              mediaClassName="rounded-lg"
+            />
+          ) : (
+            <div key={i} className="prose-insider space-y-4 text-lg leading-relaxed text-foreground/90">
+              {b.text.split(/\n{2,}/).map((para, j) => (
+                <p key={j} className="whitespace-pre-line">
+                  {para}
+                </p>
+              ))}
+            </div>
+          ),
+        )}
+      </div>
+    );
+  }
+
+  // Legacy single-image + text stories.
+  return (
+    <>
+      <MediaFrame
+        src={article.image_url || placeholder}
+        kind="image"
+        alt={article.title}
+        className="mt-6 aspect-[16/9] w-full rounded-lg"
+      />
+      <div className="prose-insider mt-6 space-y-4 text-lg leading-relaxed text-foreground/90">
+        {article.content.split(/\n{2,}/).map((para, i) => (
+          <p key={i} className="whitespace-pre-line">
+            {para}
+          </p>
+        ))}
+      </div>
+    </>
   );
 }
 
