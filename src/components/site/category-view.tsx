@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Flame, Globe2, MapPin, Newspaper } from "lucide-react";
-import { fetchByCategory, type Article } from "@/lib/news";
+import { Flame, Newspaper, Clock } from "lucide-react";
+import { fetchByCategory, recordPageView, type Article } from "@/lib/news";
 import { CATEGORY_MAP, type CategorySlug } from "@/lib/categories";
 import { SiteLayout } from "./site-layout";
 import { ArticleCard } from "./article-card";
@@ -12,9 +13,11 @@ export function CategoryView({ category }: { category: CategorySlug }) {
     queryFn: () => fetchByCategory(category),
   });
 
+  useEffect(() => {
+    recordPageView(category);
+  }, [category]);
+
   const trending = articles.filter((a) => a.is_trending);
-  const africa = articles.filter((a) => a.region === "africa");
-  const world = articles.filter((a) => a.region === "world");
 
   return (
     <SiteLayout>
@@ -41,20 +44,8 @@ export function CategoryView({ category }: { category: CategorySlug }) {
               </Section>
             )}
 
-            <Section icon={<MapPin className="size-5" />} title={`${meta.label} in Africa`}>
-              {africa.length > 0 ? (
-                <Grid articles={africa} />
-              ) : (
-                <p className="text-sm text-muted-foreground">No African stories yet.</p>
-              )}
-            </Section>
-
-            <Section icon={<Globe2 className="size-5" />} title={`${meta.label} in the World`}>
-              {world.length > 0 ? (
-                <Grid articles={world} />
-              ) : (
-                <p className="text-sm text-muted-foreground">No world stories yet.</p>
-              )}
+            <Section icon={<Clock className="size-5" />} title={`Latest ${meta.label} News`}>
+              <Grid articles={articles} />
             </Section>
           </div>
         )}

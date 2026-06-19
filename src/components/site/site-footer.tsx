@@ -37,23 +37,20 @@ export function SiteFooter() {
             Coverage
           </h4>
           <ul className="mt-3 space-y-2 text-sm text-ink-foreground/80">
-            <li>Africa</li>
-            <li>World</li>
-            <li>Trending</li>
+            <li>Breaking News</li>
+            <li>Top Headlines</li>
+            <li>Trending Stories</li>
           </ul>
         </div>
         <div>
           <h4 className="text-xs font-bold uppercase tracking-widest text-ink-foreground/60">
-            Newsroom
+            About
           </h4>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <Link to="/auth" className="text-ink-foreground/80 hover:text-primary">
-                Admin Login
-              </Link>
-            </li>
-          </ul>
+          <p className="mt-3 text-sm text-ink-foreground/70">
+            News beyond the headlines — politics, business, technology and sports.
+          </p>
         </div>
+
       </div>
       <div className="border-t border-white/10 py-5">
         <p className="mx-auto max-w-6xl px-4 text-xs text-ink-foreground/50">
