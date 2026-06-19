@@ -273,14 +273,6 @@ function EmptyNewsroom() {
       <p className="max-w-md text-muted-foreground">
         The Insider newsroom is just getting started. Check back soon for breaking news.
       </p>
-      <Link
-        to="/article/$id"
-        params={{ id: "" }}
-        className="hidden"
-        aria-hidden
-      >
-        placeholder
-      </Link>
     </div>
   );
 }
