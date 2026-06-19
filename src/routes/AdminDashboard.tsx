@@ -709,7 +709,8 @@ function Traffic() {
       for (const v of views) {
         const k = new Date(v.viewed_at);
         k.setHours(0, 0, 0, 0);
-        if (k.toDateString() === day.key && v.page in row) (row[v.page] as number)++;
+        if (k.toDateString() === day.key && v.page in row)
+          row[v.page] = (row[v.page] as number) + 1;
       }
       return row;
     });
