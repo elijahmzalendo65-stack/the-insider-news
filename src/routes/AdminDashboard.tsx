@@ -358,13 +358,10 @@ function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryC
     },
     onSuccess: () => {
       toast.success("Story published — the clock starts now.");
-      setTitle("");
-      setExcerpt("");
-      setIsTrending(false);
-      setIsFeatured(false);
-      setBlocks(defaultBlocks());
+      clearDraft();
       queryClient.invalidateQueries({ queryKey: ["articles"] });
     },
+
     onError: (e) => toast.error(e instanceof Error ? e.message : "Failed to publish"),
   });
 
