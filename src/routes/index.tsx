@@ -1,14 +1,13 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Search, Newspaper, Flame } from "lucide-react";
+import { Newspaper, Flame } from "lucide-react";
 import { fetchLatest, recordPageView, articleThumb, type Article } from "@/lib/news";
 import { CATEGORY_MAP } from "@/lib/categories";
 import { SiteLayout } from "@/components/site/site-layout";
 import { ArticleCard } from "@/components/site/article-card";
 import { RelativeTime } from "@/components/site/relative-time";
 import { MediaFrame } from "@/components/site/media-frame";
-import insiderHero from "@/assets/insider-hero.jpg";
 import placeholder from "@/assets/article-placeholder.jpg";
 
 export const Route = createFileRoute("/")({
@@ -42,14 +41,15 @@ function HomePage() {
 
   const featured = articles.find((a) => a.is_featured) ?? articles[0];
   const rest = articles.filter((a) => a.id !== featured?.id);
-  const headlines = rest.slice(0, 5);
   const trending = articles.filter((a) => a.is_trending);
+  // Top Headlines shows every recently published story.
+  const headlines = articles;
   // Latest News showcases trending stories; falls back to most recent.
   const latest = (trending.length > 0 ? trending : rest).slice(0, 9);
 
   return (
     <SiteLayout>
-      <HeroSearch />
+      <TrendingHero trending={trending} loading={isLoading} />
 
       <div className="mx-auto max-w-6xl px-4">
         {isLoading ? (
@@ -63,7 +63,7 @@ function HomePage() {
               {featured && <FeaturedArticle article={featured} />}
               <div className="rounded-lg border border-border bg-card p-5">
                 <SectionTitle small>Top Headlines</SectionTitle>
-                <div className="mt-4 space-y-4">
+                <div className="mt-4 max-h-[34rem] space-y-4 overflow-y-auto pr-1">
                   {headlines.map((a) => (
                     <ArticleCard key={a.id} article={a} variant="compact" />
                   ))}
@@ -98,49 +98,108 @@ function HomePage() {
   );
 }
 
-function HeroSearch() {
-  const [q, setQ] = useState("");
-  const navigate = useNavigate();
+function TrendingHero({ trending, loading }: { trending: Article[]; loading: boolean }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (trending.length <= 1) return;
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % trending.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [trending.length]);
+
+  useEffect(() => {
+    if (index >= trending.length) setIndex(0);
+  }, [trending.length, index]);
+
+  if (loading) {
+    return (
+      <section className="bg-ink">
+        <div className="mx-auto aspect-[16/9] max-w-6xl animate-pulse bg-white/5 sm:aspect-[21/9]" />
+      </section>
+    );
+  }
+
+  if (trending.length === 0) {
+    return (
+      <section className="bg-ink text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-16 text-center">
+          <Flame className="size-8 text-gold" />
+          <h2 className="font-display text-2xl font-black">No trending stories yet</h2>
+          <p className="text-ink-foreground/70">
+            Trending news will appear here as a rolling showcase.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  const current = trending[Math.min(index, trending.length - 1)];
+  const thumb = articleThumb(current);
+
   return (
-    <section className="bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-4xl px-4 py-12 text-center">
-        <img
-          src={insiderHero}
-          alt="The Insider — News Beyond the Headlines"
-          width={1024}
-          height={569}
-          className="mx-auto w-full max-w-2xl rounded-xl"
-        />
-        <p className="mt-6 text-ink-foreground/70">
-          Search breaking news across politics, business, technology and sports.
-        </p>
-        <form
-          className="mx-auto mt-6 flex max-w-xl items-center gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            navigate({ to: "/search", search: { q } });
-          }}
+    <section className="bg-ink">
+      <div className="relative mx-auto max-w-6xl">
+        <Link
+          to="/article/$id"
+          params={{ id: current.id }}
+          className="group block"
+          key={current.id}
         >
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-foreground/50" />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search the kind of news you want…"
-              className="w-full rounded-full border border-white/15 bg-white/5 py-3 pl-12 pr-4 text-ink-foreground placeholder:text-ink-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          <MediaFrame
+            src={thumb || placeholder}
+            kind="image"
+            alt={current.title}
+            className="aspect-[16/10] w-full animate-in fade-in duration-700 sm:aspect-[21/9]"
+            badge="lg"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
+            <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest">
+              <span className="flex items-center gap-1 rounded bg-gold px-2 py-0.5 text-gold-foreground">
+                <Flame className="size-3" /> Trending
+              </span>
+              <span className="rounded bg-primary px-2 py-0.5">
+                {CATEGORY_MAP[current.category].label}
+              </span>
+            </div>
+            <h2 className="mt-3 max-w-3xl font-display text-2xl font-black leading-tight sm:text-4xl">
+              {current.title}
+            </h2>
+            {current.excerpt && (
+              <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-white/80 sm:text-base">
+                {current.excerpt}
+              </p>
+            )}
+            <RelativeTime
+              date={current.published_at}
+              className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-white/90"
             />
           </div>
-          <button
-            type="submit"
-            className="rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Search
-          </button>
-        </form>
+        </Link>
+
+        {/* Slideshow indicators */}
+        {trending.length > 1 && (
+          <div className="absolute right-4 top-4 z-10 flex gap-1.5">
+            {trending.map((t, i) => (
+              <button
+                key={t.id}
+                onClick={() => setIndex(i)}
+                aria-label={`Show trending story ${i + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  i === index ? "w-6 bg-gold" : "w-2 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
 }
+
+
 
 function FeaturedArticle({ article }: { article: Article }) {
   const thumb = articleThumb(article);

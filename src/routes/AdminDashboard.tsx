@@ -274,13 +274,69 @@ function defaultBlocks(): EditorBlock[] {
   ];
 }
 
+/* ---------------- Draft persistence ----------------
+   Keeps everything the admin types saved in the browser so that switching
+   tabs, leaving the dashboard, or opening another (unrelated) tab never
+   loses the work in progress. The draft is only cleared on publish or when
+   the admin explicitly clears it. */
+const DRAFT_KEY = "insider:publish-draft";
+
+interface DraftState {
+  title: string;
+  excerpt: string;
+  category: CategorySlug;
+  isTrending: boolean;
+  isFeatured: boolean;
+  blocks: EditorBlock[];
+}
+
+function loadDraft(): DraftState | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as DraftState;
+    if (!parsed || !Array.isArray(parsed.blocks)) return null;
+    // Reset any "uploading" flags that were saved mid-upload.
+    parsed.blocks = parsed.blocks.map((b) =>
+      b.type === "media" ? { ...b, uploading: false } : b,
+    );
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryClient> }) {
-  const [title, setTitle] = useState("");
-  const [excerpt, setExcerpt] = useState("");
-  const [category, setCategory] = useState<CategorySlug>("politics");
-  const [isTrending, setIsTrending] = useState(false);
-  const [isFeatured, setIsFeatured] = useState(false);
-  const [blocks, setBlocks] = useState<EditorBlock[]>(defaultBlocks);
+  const saved = typeof window !== "undefined" ? loadDraft() : null;
+  const [title, setTitle] = useState(saved?.title ?? "");
+  const [excerpt, setExcerpt] = useState(saved?.excerpt ?? "");
+  const [category, setCategory] = useState<CategorySlug>(saved?.category ?? "politics");
+  const [isTrending, setIsTrending] = useState(saved?.isTrending ?? false);
+  const [isFeatured, setIsFeatured] = useState(saved?.isFeatured ?? false);
+  const [blocks, setBlocks] = useState<EditorBlock[]>(saved?.blocks ?? defaultBlocks());
+
+  // Persist the draft on every change.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const draft: DraftState = { title, excerpt, category, isTrending, isFeatured, blocks };
+    try {
+      window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      /* ignore quota / serialization errors */
+    }
+  }, [title, excerpt, category, isTrending, isFeatured, blocks]);
+
+  function clearDraft() {
+    if (typeof window !== "undefined") window.localStorage.removeItem(DRAFT_KEY);
+    setTitle("");
+    setExcerpt("");
+    setCategory("politics");
+    setIsTrending(false);
+    setIsFeatured(false);
+    setBlocks(defaultBlocks());
+  }
+
 
   const mutation = useMutation({
     mutationFn: async () => {
@@ -302,13 +358,10 @@ function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryC
     },
     onSuccess: () => {
       toast.success("Story published — the clock starts now.");
-      setTitle("");
-      setExcerpt("");
-      setIsTrending(false);
-      setIsFeatured(false);
-      setBlocks(defaultBlocks());
+      clearDraft();
       queryClient.invalidateQueries({ queryKey: ["articles"] });
     },
+
     onError: (e) => toast.error(e instanceof Error ? e.message : "Failed to publish"),
   });
 
@@ -533,6 +586,24 @@ function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryC
           {mutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <PenSquare className="size-4" />}
           Publish Story
         </button>
+
+        <p className="text-center text-xs text-muted-foreground">
+          Your draft is saved automatically — it stays here even if you leave or
+          open another tab.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm("Delete everything you've written in this draft?")) {
+              clearDraft();
+              toast.success("Draft cleared.");
+            }
+          }}
+          className="flex w-full items-center justify-center gap-2 rounded-md border border-border py-2.5 text-sm font-semibold text-muted-foreground hover:bg-accent"
+        >
+          <Trash2 className="size-4" /> Clear draft
+        </button>
+
       </div>
     </form>
   );

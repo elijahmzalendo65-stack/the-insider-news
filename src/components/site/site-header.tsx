@@ -3,6 +3,7 @@ import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES, type CategoryPath } from "@/lib/categories";
 import { cn } from "@/lib/utils";
+import insiderLogo from "@/assets/insider-logo.png";
 
 type NavPath = "/" | CategoryPath;
 
@@ -14,14 +15,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 bg-ink text-ink-foreground shadow-md">
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/" className="group flex items-baseline gap-2" onClick={() => setOpen(false)}>
-            <span className="font-display text-2xl font-black tracking-tight sm:text-3xl">
-              The <span className="text-primary">Insider</span>
-            </span>
-            <span className="hidden text-[0.65rem] uppercase tracking-[0.25em] text-ink-foreground/60 sm:inline">
-              Breaking · Trusted · Bold
-            </span>
+          <Link to="/" className="flex items-center" onClick={() => setOpen(false)}>
+            <img
+              src={insiderLogo}
+              alt="The Insider — News Beyond the Headlines"
+              className="h-10 w-auto sm:h-12"
+            />
           </Link>
+
 
           <form
             action="/search"
