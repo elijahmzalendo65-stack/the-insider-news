@@ -1,14 +1,13 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Search, Newspaper, Flame } from "lucide-react";
+import { Newspaper, Flame } from "lucide-react";
 import { fetchLatest, recordPageView, articleThumb, type Article } from "@/lib/news";
 import { CATEGORY_MAP } from "@/lib/categories";
 import { SiteLayout } from "@/components/site/site-layout";
 import { ArticleCard } from "@/components/site/article-card";
 import { RelativeTime } from "@/components/site/relative-time";
 import { MediaFrame } from "@/components/site/media-frame";
-import insiderHero from "@/assets/insider-hero.jpg";
 import placeholder from "@/assets/article-placeholder.jpg";
 
 export const Route = createFileRoute("/")({
