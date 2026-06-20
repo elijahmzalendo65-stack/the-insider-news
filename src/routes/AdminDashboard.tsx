@@ -586,6 +586,24 @@ function PublishForm({ queryClient }: { queryClient: ReturnType<typeof useQueryC
           {mutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <PenSquare className="size-4" />}
           Publish Story
         </button>
+
+        <p className="text-center text-xs text-muted-foreground">
+          Your draft is saved automatically — it stays here even if you leave or
+          open another tab.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm("Delete everything you've written in this draft?")) {
+              clearDraft();
+              toast.success("Draft cleared.");
+            }
+          }}
+          className="flex w-full items-center justify-center gap-2 rounded-md border border-border py-2.5 text-sm font-semibold text-muted-foreground hover:bg-accent"
+        >
+          <Trash2 className="size-4" /> Clear draft
+        </button>
+
       </div>
     </form>
   );
