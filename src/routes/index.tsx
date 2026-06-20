@@ -199,49 +199,7 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
   );
 }
 
-function HeroSearch() {
-  const [q, setQ] = useState("");
-  const navigate = useNavigate();
-  return (
-    <section className="bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-4xl px-4 py-12 text-center">
-        <img
-          src={insiderHero}
-          alt="The Insider — News Beyond the Headlines"
-          width={1024}
-          height={569}
-          className="mx-auto w-full max-w-2xl rounded-xl"
-        />
-        <p className="mt-6 text-ink-foreground/70">
-          Search breaking news across politics, business, technology and sports.
-        </p>
-        <form
-          className="mx-auto mt-6 flex max-w-xl items-center gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            navigate({ to: "/search", search: { q } });
-          }}
-        >
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-foreground/50" />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search the kind of news you want…"
-              className="w-full rounded-full border border-white/15 bg-white/5 py-3 pl-12 pr-4 text-ink-foreground placeholder:text-ink-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-            />
-          </div>
-          <button
-            type="submit"
-            className="rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Search
-          </button>
-        </form>
-      </div>
-    </section>
-  );
-}
+
 
 function FeaturedArticle({ article }: { article: Article }) {
   const thumb = articleThumb(article);
