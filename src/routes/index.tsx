@@ -41,14 +41,15 @@ function HomePage() {
 
   const featured = articles.find((a) => a.is_featured) ?? articles[0];
   const rest = articles.filter((a) => a.id !== featured?.id);
-  const headlines = rest.slice(0, 5);
   const trending = articles.filter((a) => a.is_trending);
+  // Top Headlines shows every recently published story.
+  const headlines = articles;
   // Latest News showcases trending stories; falls back to most recent.
   const latest = (trending.length > 0 ? trending : rest).slice(0, 9);
 
   return (
     <SiteLayout>
-      <HeroSearch />
+      <TrendingHero trending={trending} loading={isLoading} />
 
       <div className="mx-auto max-w-6xl px-4">
         {isLoading ? (
@@ -62,7 +63,7 @@ function HomePage() {
               {featured && <FeaturedArticle article={featured} />}
               <div className="rounded-lg border border-border bg-card p-5">
                 <SectionTitle small>Top Headlines</SectionTitle>
-                <div className="mt-4 space-y-4">
+                <div className="mt-4 max-h-[34rem] space-y-4 overflow-y-auto pr-1">
                   {headlines.map((a) => (
                     <ArticleCard key={a.id} article={a} variant="compact" />
                   ))}
@@ -94,6 +95,107 @@ function HomePage() {
         )}
       </div>
     </SiteLayout>
+  );
+}
+
+function TrendingHero({ trending, loading }: { trending: Article[]; loading: boolean }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (trending.length <= 1) return;
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % trending.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [trending.length]);
+
+  useEffect(() => {
+    if (index >= trending.length) setIndex(0);
+  }, [trending.length, index]);
+
+  if (loading) {
+    return (
+      <section className="bg-ink">
+        <div className="mx-auto aspect-[16/9] max-w-6xl animate-pulse bg-white/5 sm:aspect-[21/9]" />
+      </section>
+    );
+  }
+
+  if (trending.length === 0) {
+    return (
+      <section className="bg-ink text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-16 text-center">
+          <Flame className="size-8 text-gold" />
+          <h2 className="font-display text-2xl font-black">No trending stories yet</h2>
+          <p className="text-ink-foreground/70">
+            Trending news will appear here as a rolling showcase.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  const current = trending[Math.min(index, trending.length - 1)];
+  const thumb = articleThumb(current);
+
+  return (
+    <section className="bg-ink">
+      <div className="relative mx-auto max-w-6xl">
+        <Link
+          to="/article/$id"
+          params={{ id: current.id }}
+          className="group block"
+          key={current.id}
+        >
+          <MediaFrame
+            src={thumb || placeholder}
+            kind="image"
+            alt={current.title}
+            className="aspect-[16/10] w-full animate-in fade-in duration-700 sm:aspect-[21/9]"
+            badge="lg"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
+            <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest">
+              <span className="flex items-center gap-1 rounded bg-gold px-2 py-0.5 text-gold-foreground">
+                <Flame className="size-3" /> Trending
+              </span>
+              <span className="rounded bg-primary px-2 py-0.5">
+                {CATEGORY_MAP[current.category].label}
+              </span>
+            </div>
+            <h2 className="mt-3 max-w-3xl font-display text-2xl font-black leading-tight sm:text-4xl">
+              {current.title}
+            </h2>
+            {current.excerpt && (
+              <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-white/80 sm:text-base">
+                {current.excerpt}
+              </p>
+            )}
+            <RelativeTime
+              date={current.published_at}
+              className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-white/90"
+            />
+          </div>
+        </Link>
+
+        {/* Slideshow indicators */}
+        {trending.length > 1 && (
+          <div className="absolute right-4 top-4 z-10 flex gap-1.5">
+            {trending.map((t, i) => (
+              <button
+                key={t.id}
+                onClick={() => setIndex(i)}
+                aria-label={`Show trending story ${i + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  i === index ? "w-6 bg-gold" : "w-2 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
