@@ -9,7 +9,6 @@ import { ArticleCard } from "@/components/site/article-card";
 import { RelativeTime } from "@/components/site/relative-time";
 import { MediaFrame } from "@/components/site/media-frame";
 import placeholder from "@/assets/article-placeholder.jpg";
-import heroLogoAsset from "@/assets/insider-hero-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,7 +49,6 @@ function HomePage() {
 
   return (
     <SiteLayout>
-      <LogoHero />
       <TrendingHero trending={trending} loading={isLoading} />
 
       <div className="mx-auto max-w-6xl px-4">
@@ -196,21 +194,6 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
             ))}
           </div>
         )}
-      </div>
-    </section>
-  );
-}
-
-function LogoHero() {
-  return (
-    <section className="bg-black">
-      <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-8 sm:py-12">
-        <img
-          src={heroLogoAsset.url}
-          alt="The Insider — News Beyond the Headlines"
-          className="w-full object-contain"
-          loading="eager"
-        />
       </div>
     </section>
   );
