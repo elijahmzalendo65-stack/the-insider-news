@@ -9,6 +9,7 @@ import { ArticleCard } from "@/components/site/article-card";
 import { RelativeTime } from "@/components/site/relative-time";
 import { MediaFrame } from "@/components/site/media-frame";
 import placeholder from "@/assets/article-placeholder.jpg";
+import heroLogoAsset from "@/assets/insider-hero-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
