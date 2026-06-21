@@ -3,7 +3,7 @@ import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES, type CategoryPath } from "@/lib/categories";
 import { cn } from "@/lib/utils";
-import insiderLogo from "@/assets/insider-logo.png";
+import heroLogoAsset from "@/assets/insider-hero-logo.png.asset.json";
 
 type NavPath = "/" | CategoryPath;
 
@@ -17,9 +17,10 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" className="flex items-center" onClick={() => setOpen(false)}>
             <img
-              src={insiderLogo}
+              src={heroLogoAsset.url}
               alt="The Insider — News Beyond the Headlines"
-              className="h-10 w-auto sm:h-12"
+              className="h-12 w-auto sm:h-16"
+              loading="eager"
             />
           </Link>
 
