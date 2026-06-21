@@ -1,1 +1,0 @@
-import{r as e}from"./useRouter-D0_iLwQU.js";import{t}from"./category-view-IOIxEEKe.js";var n=e(),r=()=>(0,n.jsx)(t,{category:`politics`});export{r as component};

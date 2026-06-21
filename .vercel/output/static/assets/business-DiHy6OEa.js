@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-D0_iLwQU.js";import{t}from"./category-view-OrU6fYA6.js";var n=e(),r=()=>(0,n.jsx)(t,{category:`business`});export{r as component};

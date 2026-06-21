@@ -1,1 +1,0 @@
-import{r as e}from"./useRouter-D0_iLwQU.js";import{t}from"./site-layout-BY6QqoEv.js";import{t as n}from"./article._id-ec7GZlai.js";var r=e(),i=()=>(0,r.jsx)(t,{children:(0,r.jsx)(n,{})});export{i as notFoundComponent};
