@@ -201,7 +201,20 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
   );
 }
 
-
+function LogoHero() {
+  return (
+    <section className="bg-black">
+      <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-6 sm:py-8">
+        <img
+          src={heroLogoAsset.url}
+          alt="The Insider — News Beyond the Headlines"
+          className="w-full max-w-4xl object-contain"
+          loading="eager"
+        />
+      </div>
+    </section>
+  );
+}
 
 function FeaturedArticle({ article }: { article: Article }) {
   const thumb = articleThumb(article);
