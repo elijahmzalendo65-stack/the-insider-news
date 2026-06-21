@@ -50,6 +50,7 @@ function HomePage() {
 
   return (
     <SiteLayout>
+      <LogoHero />
       <TrendingHero trending={trending} loading={isLoading} />
 
       <div className="mx-auto max-w-6xl px-4">
