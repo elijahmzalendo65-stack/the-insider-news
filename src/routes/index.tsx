@@ -204,16 +204,13 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
 function LogoHero() {
   return (
     <section className="bg-black">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-center px-4 py-8 sm:py-12">
+      <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-8 sm:py-12">
         <img
           src={heroLogoAsset.url}
           alt="The Insider — News Beyond the Headlines"
           className="w-full object-contain"
           loading="eager"
         />
-        <p className="mt-4 text-center font-body text-xs font-bold uppercase tracking-[0.3em] text-white/70 sm:text-sm">
-          News Beyond The Headlines
-        </p>
       </div>
     </section>
   );
