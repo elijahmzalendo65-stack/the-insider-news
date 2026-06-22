@@ -3,7 +3,7 @@ import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES, type CategoryPath } from "@/lib/categories";
 import { cn } from "@/lib/utils";
-import heroLogoAsset from "@/assets/insider-hero-logo.png.asset.json";
+import heroLogoAsset from "@/assets/insider-wordmark.jpg.asset.json";
 
 type NavPath = "/" | CategoryPath;
 
@@ -19,7 +19,7 @@ export function SiteHeader() {
             <img
               src={heroLogoAsset.url}
               alt="The Insider — News Beyond the Headlines"
-              className="h-12 w-auto sm:h-16"
+              className="h-14 w-auto sm:h-20"
               loading="eager"
             />
           </Link>

@@ -15,6 +15,7 @@ import { Route as SportsRouteImport } from './routes/sports'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as PoliticsRouteImport } from './routes/politics'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as AdminDashboardRouteImport } from './routes/AdminDashboard'
 import { Route as IndexRouteImport } from './routes/index'
@@ -51,6 +52,11 @@ const PoliticsRoute = PoliticsRouteImport.update({
   path: '/politics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BusinessRoute = BusinessRouteImport.update({
   id: '/business',
   path: '/business',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/AdminDashboard': typeof AdminDashboardRoute
   '/business': typeof BusinessRoute
+  '/news': typeof NewsRoute
   '/politics': typeof PoliticsRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/AdminDashboard': typeof AdminDashboardRoute
   '/business': typeof BusinessRoute
+  '/news': typeof NewsRoute
   '/politics': typeof PoliticsRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/AdminDashboard': typeof AdminDashboardRoute
   '/business': typeof BusinessRoute
+  '/news': typeof NewsRoute
   '/politics': typeof PoliticsRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/AdminDashboard'
     | '/business'
+    | '/news'
     | '/politics'
     | '/search'
     | '/sitemap.xml'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/AdminDashboard'
     | '/business'
+    | '/news'
     | '/politics'
     | '/search'
     | '/sitemap.xml'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/AdminDashboard'
     | '/business'
+    | '/news'
     | '/politics'
     | '/search'
     | '/sitemap.xml'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   BusinessRoute: typeof BusinessRoute
+  NewsRoute: typeof NewsRoute
   PoliticsRoute: typeof PoliticsRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoliticsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/business': {
       id: '/business'
       path: '/business'
@@ -259,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminDashboardRoute: AdminDashboardRoute,
   BusinessRoute: BusinessRoute,
+  NewsRoute: NewsRoute,
   PoliticsRoute: PoliticsRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

@@ -1,7 +1,7 @@
-export type CategorySlug = "politics" | "business" | "technology" | "sports";
+export type CategorySlug = "news" | "politics" | "business" | "technology" | "sports";
 export type Region = "africa" | "world";
 
-export type CategoryPath = "/politics" | "/business" | "/technology" | "/sports";
+export type CategoryPath = "/news" | "/politics" | "/business" | "/technology" | "/sports";
 
 export interface CategoryMeta {
   slug: CategorySlug;
@@ -12,6 +12,13 @@ export interface CategoryMeta {
 }
 
 export const CATEGORIES: CategoryMeta[] = [
+  {
+    slug: "news",
+    to: "/news",
+    label: "News",
+    tagline: "The stories that matter",
+    blurb: "Top breaking news and the latest headlines across every beat — news beyond the headlines.",
+  },
   {
     slug: "politics",
     to: "/politics",
