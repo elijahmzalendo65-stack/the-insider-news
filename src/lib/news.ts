@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import type { CategorySlug } from "./categories";
+import tiBadge from "@/assets/ti-badge.png";
 
 export type Article = Tables<"articles">;
 
@@ -205,14 +206,70 @@ export async function deleteArticle(id: string): Promise<void> {
   if (error) throw error;
 }
 
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+/**
+ * Permanently burns the circular "Ti" brand watermark into the bottom-right
+ * corner of an uploaded image so it survives downloading/saving. Returns the
+ * watermarked file. Falls back to the original file if compositing fails.
+ */
+async function burnWatermark(file: File): Promise<File> {
+  try {
+    const objectUrl = URL.createObjectURL(file);
+    const [photo, badge] = await Promise.all([
+      loadImage(objectUrl),
+      loadImage(tiBadge),
+    ]);
+    URL.revokeObjectURL(objectUrl);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = photo.naturalWidth;
+    canvas.height = photo.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+
+    ctx.drawImage(photo, 0, 0);
+    const size = Math.round(Math.min(canvas.width, canvas.height) * 0.16);
+    const margin = Math.round(size * 0.3);
+    ctx.drawImage(
+      badge,
+      canvas.width - size - margin,
+      canvas.height - size - margin,
+      size,
+      size,
+    );
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((b) => resolve(b), "image/jpeg", 0.92),
+    );
+    if (!blob) return file;
+    return new File([blob], `${file.name.replace(/\.[^.]+$/, "")}.jpg`, {
+      type: "image/jpeg",
+    });
+  } catch {
+    return file;
+  }
+}
+
 /** Uploads an image or video and returns a long-lived signed URL + kind. */
 export async function uploadMedia(file: File): Promise<MediaBlock> {
   const kind: MediaKind = file.type.startsWith("video") ? "video" : "image";
-  const ext = file.name.split(".").pop() || (kind === "video" ? "mp4" : "jpg");
+  // Images get the watermark permanently baked in so it can't be removed by
+  // saving the file. Videos keep the on-screen badge overlay.
+  const toUpload = kind === "image" ? await burnWatermark(file) : file;
+  const ext = toUpload.name.split(".").pop() || (kind === "video" ? "mp4" : "jpg");
   const path = `${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage
     .from("article-images")
-    .upload(path, file, { cacheControl: "31536000", upsert: false });
+    .upload(path, toUpload, { cacheControl: "31536000", upsert: false });
   if (error) throw error;
   const { data, error: signErr } = await supabase.storage
     .from("article-images")
