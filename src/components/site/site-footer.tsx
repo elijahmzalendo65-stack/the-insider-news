@@ -49,6 +49,12 @@ export function SiteFooter() {
           <p className="mt-3 text-sm text-ink-foreground/70">
             News beyond the headlines — politics, business, technology and sports.
           </p>
+          <Link
+            to="/trust"
+            className="mt-3 inline-block text-sm text-ink-foreground/80 hover:text-primary"
+          >
+            Trust &amp; Privacy
+          </Link>
         </div>
 
       </div>
