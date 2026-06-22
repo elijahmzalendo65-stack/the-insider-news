@@ -178,23 +178,8 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
             />
           </div>
         </Link>
-
-        {/* Slideshow indicators */}
-        {trending.length > 1 && (
-          <div className="absolute right-4 top-4 z-10 flex gap-1.5">
-            {trending.map((t, i) => (
-              <button
-                key={t.id}
-                onClick={() => setIndex(i)}
-                aria-label={`Show trending story ${i + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  i === index ? "w-6 bg-gold" : "w-2 bg-white/50 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div>
-        )}
       </div>
+
     </section>
   );
 }
