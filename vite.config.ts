@@ -25,6 +25,6 @@ export default defineConfig({
   },
 
   nitro: {
-    preset: "vercel",
+    preset: "netlify",
   },
 });
