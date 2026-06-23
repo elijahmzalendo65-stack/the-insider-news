@@ -103,19 +103,19 @@ export function SiteFooter() {
           <p className="mt-3 text-sm text-ink-foreground/70">
             The Insider is dedicated to delivering accurate, timely and insightful journalism that goes beyond the headlines, helping readers understand the stories that shape our world.
           </p>
-           {/* <div>
+            <div>
           <h4 className="text-xs font-bold uppercase tracking-widest text-ink-foreground/60">
             Contact Us
           </h4>
           <Link
-            to="/trust"
+            to="https://t.me/Mrurbanke"
             className="mt-3 inline-block text-sm text-ink-foreground/80 hover:text-primary"
           >
-            
+             https://t.me/Mrurbanke
           </Link>
           
           
-        </div> */}
+        </div> 
           
 
           
