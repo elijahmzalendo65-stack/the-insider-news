@@ -3,7 +3,7 @@ import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { CATEGORIES, type CategoryPath } from "@/lib/categories";
 import { cn } from "@/lib/utils";
-import heroLogoAsset from "@/assets/insider-wordmark.jpg.asset.json";
+import heroLogo from "@/assets/insider-wordmark.jpg";
 
 type NavPath = "/" | CategoryPath;
 
