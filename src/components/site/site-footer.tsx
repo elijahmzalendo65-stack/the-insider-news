@@ -34,10 +34,10 @@ function XIcon({ className }: { className?: string }) {
 }
 
 const SOCIALS = [
-  { name: "X", href: "https://x.com/theinsider", Icon: XIcon },
-  { name: "TikTok", href: "https://www.tiktok.com/@theinsider", Icon: TikTokIcon },
-  { name: "WhatsApp", href: "https://wa.me/", Icon: WhatsAppIcon },
-  { name: "Telegram", href: "https://t.me/", Icon: TelegramIcon },
+  { name: "X", href: "https://x.com/the_insidercom", Icon: XIcon },
+  { name: "TikTok", href: "https://www.tiktok.com/@theinsider.com", Icon: TikTokIcon },
+  { name: "WhatsApp", href: "https://whatsapp.com/channel/0029VbDdVPB5a24AZ00WO542", Icon: WhatsAppIcon },
+  { name: "Telegram", href: "https://t.me/Gossipclubkenya", Icon: TelegramIcon },
 ];
 
 export function SiteFooter() {
@@ -49,7 +49,7 @@ export function SiteFooter() {
             The <span className="text-primary">Insider</span>
           </span>
           <p className="mt-3 max-w-xs text-sm text-ink-foreground/70">
-            Breaking news, trusted reporting and bold storytelling from Africa and the world.
+            NEWS BEYOUND THE HAEDLINES
           </p>
           <div className="mt-4 flex items-center gap-3">
             {SOCIALS.map(({ name, href, Icon }) => (
@@ -87,27 +87,39 @@ export function SiteFooter() {
         </div>
         <div>
           <h4 className="text-xs font-bold uppercase tracking-widest text-ink-foreground/60">
-            Coverage
+            Privacy
           </h4>
-          <ul className="mt-3 space-y-2 text-sm text-ink-foreground/80">
-            <li>Breaking News</li>
-            <li>Top Headlines</li>
-            <li>Trending Stories</li>
-          </ul>
+          <p className="mt-3 text-sm text-ink-foreground/70">
+            
+              Your privacy matters to us. The Insider safeguards your personal information and uses it only to enhance your experience on our platform.
+
+          </p>
+          
         </div>
         <div>
           <h4 className="text-xs font-bold uppercase tracking-widest text-ink-foreground/60">
             About
           </h4>
           <p className="mt-3 text-sm text-ink-foreground/70">
-            News beyond the headlines — politics, business, technology and sports.
+            The Insider is dedicated to delivering accurate, timely and insightful journalism that goes beyond the headlines, helping readers understand the stories that shape our world.
           </p>
+           {/* <div>
+          <h4 className="text-xs font-bold uppercase tracking-widest text-ink-foreground/60">
+            Contact Us
+          </h4>
           <Link
             to="/trust"
             className="mt-3 inline-block text-sm text-ink-foreground/80 hover:text-primary"
           >
-            Trust &amp; Privacy
+            
           </Link>
+          
+          
+        </div> */}
+          
+
+          
+          
         </div>
 
       </div>
