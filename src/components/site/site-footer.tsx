@@ -25,7 +25,16 @@ function TelegramIcon({ className }: { className?: string }) {
   );
 }
 
+function XIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817-5.967 6.817H1.683l7.73-8.835L1.254 2.25h6.83l4.713 6.231 5.447-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z" />
+    </svg>
+  );
+}
+
 const SOCIALS = [
+  { name: "X", href: "https://x.com/theinsider", Icon: XIcon },
   { name: "TikTok", href: "https://www.tiktok.com/@theinsider", Icon: TikTokIcon },
   { name: "WhatsApp", href: "https://wa.me/", Icon: WhatsAppIcon },
   { name: "Telegram", href: "https://t.me/", Icon: TelegramIcon },
