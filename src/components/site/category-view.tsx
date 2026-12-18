@@ -5,20 +5,16 @@ import { fetchByCategory, recordPageView, type Article } from "@/lib/news";
 import { CATEGORY_MAP, type CategorySlug } from "@/lib/categories";
 import { SiteLayout } from "./site-layout";
 import { ArticleCard } from "./article-card";
-
 export function CategoryView({ category }: { category: CategorySlug }) {
   const meta = CATEGORY_MAP[category];
   const { data: articles = [], isLoading } = useQuery({
     queryKey: ["articles", "category", category],
     queryFn: () => fetchByCategory(category),
   });
-
   useEffect(() => {
     recordPageView(category);
   }, [category]);
-
   const trending = articles.filter((a) => a.is_trending);
-
   return (
     <SiteLayout>
       <header className="bg-ink text-ink-foreground">
@@ -30,7 +26,6 @@ export function CategoryView({ category }: { category: CategorySlug }) {
           <p className="mt-3 max-w-2xl text-ink-foreground/70">{meta.blurb}</p>
         </div>
       </header>
-
       <div className="mx-auto max-w-6xl px-4 py-8">
         {isLoading ? (
           <Loading />
@@ -43,7 +38,6 @@ export function CategoryView({ category }: { category: CategorySlug }) {
                 <Grid articles={trending.slice(0, 6)} />
               </Section>
             )}
-
             <Section icon={<Clock className="size-5" />} title={`Latest ${meta.label} News`}>
               <Grid articles={articles} />
             </Section>
@@ -53,7 +47,6 @@ export function CategoryView({ category }: { category: CategorySlug }) {
     </SiteLayout>
   );
 }
-
 function Section({
   icon,
   title,
@@ -73,7 +66,6 @@ function Section({
     </section>
   );
 }
-
 function Grid({ articles }: { articles: Article[] }) {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,7 +75,6 @@ function Grid({ articles }: { articles: Article[] }) {
     </div>
   );
 }
-
 function Loading() {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -93,7 +84,6 @@ function Loading() {
     </div>
   );
 }
-
 function Empty({ label }: { label: string }) {
   return (
     <div className="flex flex-col items-center gap-3 py-20 text-center">

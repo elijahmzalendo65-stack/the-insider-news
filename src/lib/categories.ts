@@ -1,8 +1,6 @@
 export type CategorySlug = "news" | "politics" | "business" | "technology" | "sports";
 export type Region = "africa" | "world";
-
 export type CategoryPath = "/news" | "/politics" | "/business" | "/technology" | "/sports";
-
 export interface CategoryMeta {
   slug: CategorySlug;
   to: CategoryPath;
@@ -10,7 +8,6 @@ export interface CategoryMeta {
   tagline: string;
   blurb: string;
 }
-
 export const CATEGORIES: CategoryMeta[] = [
   {
     slug: "news",
@@ -48,15 +45,12 @@ export const CATEGORIES: CategoryMeta[] = [
     blurb: "Sports headlines and results from African and international competition.",
   },
 ];
-
 export const CATEGORY_MAP: Record<CategorySlug, CategoryMeta> = Object.fromEntries(
   CATEGORIES.map((c) => [c.slug, c]),
 ) as Record<CategorySlug, CategoryMeta>;
-
 export function categoryPath(slug: CategorySlug): CategoryPath {
   return CATEGORY_MAP[slug].to;
 }
-
 export const REGION_LABEL: Record<Region, string> = {
   africa: "Africa",
   world: "World",

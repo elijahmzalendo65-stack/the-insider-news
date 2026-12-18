@@ -1,7 +1,6 @@
 import tiBadge from "@/assets/ti-badge.png";
 import { cn } from "@/lib/utils";
 import type { MediaKind } from "@/lib/news";
-
 interface MediaFrameProps {
   src: string;
   kind?: MediaKind;
@@ -17,7 +16,6 @@ interface MediaFrameProps {
    */
   fit?: "contain" | "cover";
 }
-
 /**
  * Renders an image or video with the circular "Ti" brand badge automatically
  * stamped in the bottom-right corner. Defaults to showing the full media
@@ -34,7 +32,6 @@ export function MediaFrame({
   fit = "contain",
 }: MediaFrameProps) {
   const fitClass = fit === "cover" ? "object-cover" : "object-contain";
-
   return (
     <div className={cn("relative overflow-hidden bg-ink", className)}>
       {kind === "video" ? (

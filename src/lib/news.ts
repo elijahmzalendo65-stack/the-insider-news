@@ -2,26 +2,19 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import type { CategorySlug } from "./categories";
 import tiBadge from "@/assets/ti-badge.png";
-
 export type Article = Tables<"articles">;
-
 /* ---------------- Content blocks ---------------- */
-
 export type MediaKind = "image" | "video";
-
 export interface MediaBlock {
   type: "media";
   kind: MediaKind;
   url: string;
 }
-
 export interface TextBlock {
   type: "text";
   text: string;
 }
-
 export type ContentBlock = MediaBlock | TextBlock;
-
 /** Safely read the structured blocks off an article row. */
 export function articleBlocks(article: Article): ContentBlock[] {
   const raw = article.blocks as unknown;
@@ -33,7 +26,6 @@ export function articleBlocks(article: Article): ContentBlock[] {
       ((b as ContentBlock).type === "text" || (b as ContentBlock).type === "media"),
   );
 }
-
 /** First image used as the card / hero thumbnail. */
 export function articleThumb(article: Article): string | null {
   if (article.image_url) return article.image_url;
@@ -42,9 +34,7 @@ export function articleThumb(article: Article): string | null {
   );
   return media?.url ?? null;
 }
-
 /* ---------------- Reads ---------------- */
-
 export async function fetchLatest(limit = 30): Promise<Article[]> {
   const { data, error } = await supabase
     .from("articles")
@@ -54,7 +44,6 @@ export async function fetchLatest(limit = 30): Promise<Article[]> {
   if (error) throw error;
   return data ?? [];
 }
-
 export async function fetchByCategory(category: CategorySlug): Promise<Article[]> {
   const { data, error } = await supabase
     .from("articles")
@@ -64,7 +53,6 @@ export async function fetchByCategory(category: CategorySlug): Promise<Article[]
   if (error) throw error;
   return data ?? [];
 }
-
 export async function fetchArticle(id: string): Promise<Article | null> {
   const { data, error } = await supabase
     .from("articles")
@@ -74,7 +62,6 @@ export async function fetchArticle(id: string): Promise<Article | null> {
   if (error) throw error;
   return data;
 }
-
 export async function searchArticles(query: string): Promise<Article[]> {
   const q = query.trim();
   if (!q) return [];
@@ -86,26 +73,21 @@ export async function searchArticles(query: string): Promise<Article[]> {
   if (error) throw error;
   return data ?? [];
 }
-
 /* ---------------- View tracking ---------------- */
-
 export async function recordView(article: Pick<Article, "id" | "category">): Promise<void> {
   await supabase.from("article_views").insert({
     article_id: article.id,
     category: article.category,
   });
 }
-
 /** Records a visit to a page bucket: "home" | category slug. */
 export async function recordPageView(page: string): Promise<void> {
   await supabase.from("page_views").insert({ page });
 }
-
 export interface PageViewRow {
   page: string;
   viewed_at: string;
 }
-
 export async function fetchPageViews(sinceDays = 7): Promise<PageViewRow[]> {
   const since = new Date();
   since.setDate(since.getDate() - (sinceDays - 1));
@@ -118,9 +100,7 @@ export async function fetchPageViews(sinceDays = 7): Promise<PageViewRow[]> {
   if (error) throw error;
   return (data ?? []) as PageViewRow[];
 }
-
 /* ---------------- Writes (admin) ---------------- */
-
 export interface ArticleInput {
   title: string;
   excerpt: string;
@@ -129,7 +109,6 @@ export interface ArticleInput {
   is_featured: boolean;
   blocks: ContentBlock[];
 }
-
 export async function createArticle(input: ArticleInput): Promise<Article> {
   // Derive searchable text + a thumbnail from the structured blocks.
   const content = input.blocks
@@ -139,7 +118,6 @@ export async function createArticle(input: ArticleInput): Promise<Article> {
   const firstImage = input.blocks.find(
     (b): b is MediaBlock => b.type === "media" && b.kind === "image",
   );
-
   const { data, error } = await supabase
     .from("articles")
     .insert({
@@ -158,7 +136,6 @@ export async function createArticle(input: ArticleInput): Promise<Article> {
   if (error) throw error;
   return data;
 }
-
 export interface ArticleUpdate {
   title: string;
   excerpt: string;
@@ -167,7 +144,6 @@ export interface ArticleUpdate {
   is_featured: boolean;
   blocks: ContentBlock[];
 }
-
 export async function updateArticle(id: string, input: ArticleUpdate): Promise<void> {
   const content = input.blocks
     .filter((b): b is TextBlock => b.type === "text")
@@ -191,7 +167,6 @@ export async function updateArticle(id: string, input: ArticleUpdate): Promise<v
     .eq("id", id);
   if (error) throw error;
 }
-
 /** Toggle just the trending flag without touching the rest of the story. */
 export async function setTrending(id: string, trending: boolean): Promise<void> {
   const { error } = await supabase
@@ -200,12 +175,10 @@ export async function setTrending(id: string, trending: boolean): Promise<void> 
     .eq("id", id);
   if (error) throw error;
 }
-
 export async function deleteArticle(id: string): Promise<void> {
   const { error } = await supabase.from("articles").delete().eq("id", id);
   if (error) throw error;
 }
-
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -215,7 +188,6 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     img.src = src;
   });
 }
-
 /**
  * Permanently burns the circular "Ti" brand watermark into the bottom-right
  * corner of an uploaded image so it survives downloading/saving. Returns the
@@ -229,13 +201,11 @@ async function burnWatermark(file: File): Promise<File> {
       loadImage(tiBadge),
     ]);
     URL.revokeObjectURL(objectUrl);
-
     const canvas = document.createElement("canvas");
     canvas.width = photo.naturalWidth;
     canvas.height = photo.naturalHeight;
     const ctx = canvas.getContext("2d");
     if (!ctx) return file;
-
     ctx.drawImage(photo, 0, 0);
     const size = Math.round(Math.min(canvas.width, canvas.height) * 0.16);
     const margin = Math.round(size * 0.3);
@@ -246,7 +216,6 @@ async function burnWatermark(file: File): Promise<File> {
       size,
       size,
     );
-
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob((b) => resolve(b), "image/jpeg", 0.92),
     );
@@ -258,7 +227,6 @@ async function burnWatermark(file: File): Promise<File> {
     return file;
   }
 }
-
 /**
  * Permanently burns the circular "Ti" brand watermark into an uploaded video
  * by re-encoding it through a canvas + MediaRecorder pipeline. The badge is
@@ -269,7 +237,6 @@ async function burnWatermark(file: File): Promise<File> {
 async function burnVideoWatermark(file: File): Promise<File> {
   try {
     if (typeof MediaRecorder === "undefined") return file;
-
     const video = document.createElement("video");
     video.muted = false;
     video.playsInline = true;
@@ -279,14 +246,12 @@ async function burnVideoWatermark(file: File): Promise<File> {
       video.onloadedmetadata = () => resolve();
       video.onerror = () => reject(new Error("video decode failed"));
     });
-
     const w = video.videoWidth;
     const h = video.videoHeight;
     if (!w || !h) {
       URL.revokeObjectURL(video.src);
       return file;
     }
-
     const badge = await loadImage(tiBadge);
     const canvas = document.createElement("canvas");
     canvas.width = w;
@@ -296,11 +261,9 @@ async function burnVideoWatermark(file: File): Promise<File> {
       URL.revokeObjectURL(video.src);
       return file;
     }
-
     const canvasStream = canvas.captureStream(30);
     const mixed = new MediaStream();
     canvasStream.getVideoTracks().forEach((t) => mixed.addTrack(t));
-
     type Capturable = HTMLVideoElement & {
       captureStream?: () => MediaStream;
       mozCaptureStream?: () => MediaStream;
@@ -308,7 +271,6 @@ async function burnVideoWatermark(file: File): Promise<File> {
     const cap = video as Capturable;
     const elementStream = cap.captureStream?.() ?? cap.mozCaptureStream?.();
     elementStream?.getAudioTracks().forEach((t) => mixed.addTrack(t));
-
     const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
       ? "video/webm;codecs=vp9,opus"
       : "video/webm";
@@ -320,7 +282,6 @@ async function burnVideoWatermark(file: File): Promise<File> {
     const recorded = new Promise<Blob>((resolve) => {
       recorder.onstop = () => resolve(new Blob(chunks, { type: "video/webm" }));
     });
-
     const size = Math.round(Math.min(w, h) * 0.16);
     const margin = Math.round(size * 0.3);
     let raf = 0;
@@ -329,7 +290,6 @@ async function burnVideoWatermark(file: File): Promise<File> {
       ctx.drawImage(badge, w - size - margin, h - size - margin, size, size);
       raf = requestAnimationFrame(draw);
     };
-
     recorder.start();
     video.onended = () => {
       cancelAnimationFrame(raf);
@@ -337,7 +297,6 @@ async function burnVideoWatermark(file: File): Promise<File> {
     };
     await video.play();
     draw();
-
     const blob = await recorded;
     cancelAnimationFrame(raf);
     URL.revokeObjectURL(video.src);
@@ -349,7 +308,6 @@ async function burnVideoWatermark(file: File): Promise<File> {
     return file;
   }
 }
-
 /** Uploads an image or video and returns a long-lived signed URL + kind. */
 export async function uploadMedia(file: File): Promise<MediaBlock> {
   const kind: MediaKind = file.type.startsWith("video") ? "video" : "image";
@@ -369,15 +327,12 @@ export async function uploadMedia(file: File): Promise<MediaBlock> {
   if (signErr) throw signErr;
   return { type: "media", kind, url: data.signedUrl };
 }
-
 /* ---------------- Article traffic (admin) ---------------- */
-
 export interface ViewRow {
   category: CategorySlug;
   viewed_at: string;
   article_id: string;
 }
-
 export async function fetchViews(sinceDays = 7): Promise<ViewRow[]> {
   const since = new Date();
   since.setDate(since.getDate() - (sinceDays - 1));

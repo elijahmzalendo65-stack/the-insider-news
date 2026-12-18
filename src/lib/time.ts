@@ -7,12 +7,10 @@
  *  - Under 24h:  "1 hour ago" ... "23 hours ago"
  *  - 24h or more: absolute time, e.g. "11:00 AM, 17th June 2026"
  */
-
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ];
-
 function ordinal(day: number): string {
   const j = day % 10;
   const k = day % 100;
@@ -21,7 +19,6 @@ function ordinal(day: number): string {
   if (j === 3 && k !== 13) return `${day}rd`;
   return `${day}th`;
 }
-
 export function formatAbsolute(date: Date): string {
   let hours = date.getHours();
   const minutes = date.getMinutes().toString().padStart(2, "0");

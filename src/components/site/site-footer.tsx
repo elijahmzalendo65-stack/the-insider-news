@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { CATEGORIES } from "@/lib/categories";
-
 function TikTokIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -8,7 +7,6 @@ function TikTokIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -16,7 +14,6 @@ function WhatsAppIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-
 function TelegramIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -24,7 +21,6 @@ function TelegramIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-
 function XIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -32,14 +28,12 @@ function XIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-
 const SOCIALS = [
   { name: "X", href: "https://x.com/the_insidercom", Icon: XIcon },
   { name: "TikTok", href: "https://www.tiktok.com/@theinsider.com", Icon: TikTokIcon },
   { name: "WhatsApp", href: "https://whatsapp.com/channel/0029VbDdVPB5a24AZ00WO542", Icon: WhatsAppIcon },
   { name: "Telegram", href: "https://t.me/Gossipclubkenya", Icon: TelegramIcon },
 ];
-
 export function SiteFooter() {
   return (
     <footer className="mt-16 bg-ink text-ink-foreground">
@@ -90,11 +84,8 @@ export function SiteFooter() {
             Privacy
           </h4>
           <p className="mt-3 text-sm text-ink-foreground/70">
-            
               Your privacy matters to us. The Insider safeguards your personal information and uses it only to enhance your experience on our platform.
-
           </p>
-          
         </div>
         <div>
           <h4 className="text-xs font-bold uppercase tracking-widest text-ink-foreground/60">
@@ -107,21 +98,16 @@ export function SiteFooter() {
           <h4 className="text-xs font-bold uppercase tracking-widest text-ink-foreground/60">
             Contact Us
           </h4>
-          <Link
-            to="https://t.me/Mrurbanke"
+          <a
+            href="https://t.me/Mrurbanke"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-3 inline-block text-sm text-ink-foreground/80 hover:text-primary"
           >
              https://t.me/Mrurbanke
-          </Link>
-          
-          
+          </a>
         </div> 
-          
-
-          
-          
         </div>
-
       </div>
       <div className="border-t border-white/10 py-5">
         <p className="mx-auto max-w-6xl px-4 text-xs text-ink-foreground/50">

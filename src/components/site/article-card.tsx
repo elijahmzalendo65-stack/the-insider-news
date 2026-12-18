@@ -6,15 +6,12 @@ import { RelativeTime } from "./relative-time";
 import { MediaFrame } from "./media-frame";
 import placeholder from "@/assets/article-placeholder.jpg";
 import { cn } from "@/lib/utils";
-
 interface ArticleCardProps {
   article: Article;
   variant?: "default" | "horizontal" | "compact";
 }
-
 export function ArticleCard({ article, variant = "default" }: ArticleCardProps) {
   const img = articleThumb(article) || placeholder;
-
   if (variant === "compact") {
     return (
       <article className="group flex gap-3 border-b border-border pb-4 last:border-0">
@@ -45,7 +42,6 @@ export function ArticleCard({ article, variant = "default" }: ArticleCardProps) 
       </article>
     );
   }
-
   if (variant === "horizontal") {
     return (
       <article className="group grid gap-4 overflow-hidden rounded-lg border border-border bg-card sm:grid-cols-[40%_1fr]">
@@ -82,7 +78,6 @@ export function ArticleCard({ article, variant = "default" }: ArticleCardProps) 
       </article>
     );
   }
-
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lg">
       <Link
@@ -118,7 +113,6 @@ export function ArticleCard({ article, variant = "default" }: ArticleCardProps) 
     </article>
   );
 }
-
 function CategoryTag({ article }: { article: Article }) {
   return (
     <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest">
@@ -126,7 +120,6 @@ function CategoryTag({ article }: { article: Article }) {
     </div>
   );
 }
-
 function TrendingBadge({ className }: { className?: string }) {
   return (
     <span

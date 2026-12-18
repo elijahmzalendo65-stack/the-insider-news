@@ -4,13 +4,10 @@ import { useState } from "react";
 import { CATEGORIES, type CategoryPath } from "@/lib/categories";
 import { cn } from "@/lib/utils";
 import heroLogo from "@/assets/insider-wordmark.jpg";
-
 type NavPath = "/" | CategoryPath;
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-
   return (
     <header className="sticky top-0 z-50 bg-ink text-ink-foreground shadow-md">
       <div className="border-b border-white/10">
@@ -23,8 +20,6 @@ export function SiteHeader() {
               loading="eager"
             />
           </Link>
-
-
           <form
             action="/search"
             method="get"
@@ -41,7 +36,6 @@ export function SiteHeader() {
               />
             </div>
           </form>
-
           <button
             className="rounded-md p-2 hover:bg-white/10 md:hidden"
             onClick={() => setOpen((o) => !o)}
@@ -51,7 +45,6 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-
       {/* Desktop nav */}
       <nav className="hidden md:block">
         <div className="mx-auto flex max-w-6xl items-center gap-1 px-4">
@@ -65,7 +58,6 @@ export function SiteHeader() {
           ))}
         </div>
       </nav>
-
       {/* Mobile nav */}
       {open && (
         <nav className="md:hidden">
@@ -89,13 +81,11 @@ export function SiteHeader() {
               </MobileItem>
             ))}
           </div>
-
         </nav>
       )}
     </header>
   );
 }
-
 function NavItem({
   to,
   children,
@@ -120,7 +110,6 @@ function NavItem({
     </Link>
   );
 }
-
 function MobileItem({
   to,
   children,
