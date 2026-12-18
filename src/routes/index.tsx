@@ -9,7 +9,6 @@ import { ArticleCard } from "@/components/site/article-card";
 import { RelativeTime } from "@/components/site/relative-time";
 import { MediaFrame } from "@/components/site/media-frame";
 import placeholder from "@/assets/article-placeholder.jpg";
-
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -28,17 +27,14 @@ export const Route = createFileRoute("/")({
   }),
   component: HomePage,
 });
-
 function HomePage() {
   const { data: articles = [], isLoading } = useQuery({
     queryKey: ["articles", "latest"],
     queryFn: () => fetchLatest(30),
   });
-
   useEffect(() => {
     recordPageView("home");
   }, []);
-
   const featured = articles.find((a) => a.is_featured) ?? articles[0];
   const rest = articles.filter((a) => a.id !== featured?.id);
   const trending = articles.filter((a) => a.is_trending);
@@ -46,11 +42,9 @@ function HomePage() {
   const headlines = articles;
   // Latest News showcases trending stories; falls back to most recent.
   const latest = (trending.length > 0 ? trending : rest).slice(0, 9);
-
   return (
     <SiteLayout>
       <TrendingHero trending={trending} loading={isLoading} />
-
       <div className="mx-auto max-w-6xl px-4">
         {isLoading ? (
           <LoadingState />
@@ -70,10 +64,8 @@ function HomePage() {
                 </div>
               </div>
             </section>
-
             {/* Newspaper feature strip */}
             <NewspaperStrip articles={rest.slice(0, 4)} />
-
             {/* Latest / Trending grid */}
             <section className="py-10">
               <SectionTitle>
@@ -97,10 +89,8 @@ function HomePage() {
     </SiteLayout>
   );
 }
-
 function TrendingHero({ trending, loading }: { trending: Article[]; loading: boolean }) {
   const [index, setIndex] = useState(0);
-
   useEffect(() => {
     if (trending.length <= 1) return;
     const timer = setInterval(() => {
@@ -108,11 +98,9 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
     }, 5000);
     return () => clearInterval(timer);
   }, [trending.length]);
-
   useEffect(() => {
     if (index >= trending.length) setIndex(0);
   }, [trending.length, index]);
-
   if (loading) {
     return (
       <section className="bg-ink">
@@ -120,7 +108,6 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
       </section>
     );
   }
-
   if (trending.length === 0) {
     return (
       <section className="bg-ink text-ink-foreground">
@@ -134,10 +121,8 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
       </section>
     );
   }
-
   const current = trending[Math.min(index, trending.length - 1)];
   const thumb = articleThumb(current);
-
   return (
     <section className="bg-ink">
       <div className="relative mx-auto max-w-6xl">
@@ -179,11 +164,9 @@ function TrendingHero({ trending, loading }: { trending: Article[]; loading: boo
           </div>
         </Link>
       </div>
-
     </section>
   );
 }
-
 function FeaturedArticle({ article }: { article: Article }) {
   const thumb = articleThumb(article);
   return (
@@ -223,7 +206,6 @@ function FeaturedArticle({ article }: { article: Article }) {
     </article>
   );
 }
-
 function NewspaperStrip({ articles }: { articles: Article[] }) {
   if (articles.length === 0) return null;
   return (
@@ -272,7 +254,6 @@ function NewspaperStrip({ articles }: { articles: Article[] }) {
     </section>
   );
 }
-
 function SectionTitle({
   children,
   small,
@@ -289,7 +270,6 @@ function SectionTitle({
     </h2>
   );
 }
-
 function LoadingState() {
   return (
     <div className="grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -306,7 +286,6 @@ function LoadingState() {
     </div>
   );
 }
-
 function EmptyNewsroom() {
   return (
     <div className="flex flex-col items-center gap-4 py-24 text-center">

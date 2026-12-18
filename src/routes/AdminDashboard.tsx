@@ -46,16 +46,13 @@ import { CATEGORIES, type CategorySlug } from "@/lib/categories";
 import { formatRelative } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { MediaFrame } from "@/components/site/media-frame";
-
 export const Route = createFileRoute("/AdminDashboard")({
   ssr: false,
   head: () => ({ meta: [{ title: "Admin Dashboard — The Insider" }] }),
   component: AdminDashboardPage,
 });
-
 function AdminDashboardPage() {
   const { session, isAdmin, loading } = useAdminAuth();
-
   if (loading) {
     return (
       <div className="grid min-h-screen place-items-center bg-ink">
@@ -63,24 +60,18 @@ function AdminDashboardPage() {
       </div>
     );
   }
-
   if (!session || !isAdmin) return <LoginGate />;
-
   return <Dashboard />;
 }
-
 /* ---------------- Login ---------------- */
-
 function LoginGate() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
   useEffect(() => {
     // Provision the single admin account (idempotent).
     fetch("/api/public/setup-admin", { method: "POST" }).catch(() => {});
   }, []);
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
@@ -104,7 +95,6 @@ function LoginGate() {
       setSubmitting(false);
     }
   }
-
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-ink px-4 text-ink-foreground">
       <div className="w-full max-w-md rounded-xl border border-white/10 bg-white/5 p-8">
@@ -117,7 +107,6 @@ function LoginGate() {
             <p className="text-sm text-ink-foreground/60">Administrator access only</p>
           </div>
         </div>
-
         <form onSubmit={handleSubmit} className="mt-7 space-y-4">
           <div>
             <label className="mb-1 block text-xs font-bold uppercase tracking-wide text-ink-foreground/70">
@@ -158,23 +147,18 @@ function LoginGate() {
     </div>
   );
 }
-
 /* ---------------- Dashboard shell ---------------- */
-
 type Tab = "publish" | "manage" | "traffic";
-
 function Dashboard() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<Tab>("publish");
-
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
     navigate({ to: "/", replace: true });
   }
-
   return (
     <div className="min-h-screen bg-muted/40">
       <header className="bg-ink text-ink-foreground">
@@ -198,7 +182,6 @@ function Dashboard() {
           </button>
         </div>
       </header>
-
       <div className="mx-auto max-w-6xl px-4 py-6">
         <div className="mb-6 flex gap-2 overflow-x-auto">
           <TabButton active={tab === "publish"} onClick={() => setTab("publish")} icon={<PenSquare className="size-4" />}>
@@ -211,7 +194,6 @@ function Dashboard() {
             Traffic
           </TabButton>
         </div>
-
         {tab === "publish" && <PublishForm queryClient={queryClient} />}
         {tab === "manage" && <ManageStories queryClient={queryClient} />}
         {tab === "traffic" && <Traffic />}

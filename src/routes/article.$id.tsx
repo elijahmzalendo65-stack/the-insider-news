@@ -16,7 +16,6 @@ import { RelativeTime } from "@/components/site/relative-time";
 import { ArticleCard } from "@/components/site/article-card";
 import { MediaFrame } from "@/components/site/media-frame";
 import placeholder from "@/assets/article-placeholder.jpg";
-
 export const Route = createFileRoute("/article/$id")({
   component: ArticlePage,
   notFoundComponent: () => (
@@ -25,14 +24,12 @@ export const Route = createFileRoute("/article/$id")({
     </SiteLayout>
   ),
 });
-
 function ArticlePage() {
   const { id } = useParams({ from: "/article/$id" });
   const { data: article, isLoading } = useQuery({
     queryKey: ["article", id],
     queryFn: () => fetchArticle(id),
   });
-
   const recorded = useRef<string | null>(null);
   useEffect(() => {
     if (article && recorded.current !== article.id) {
@@ -41,13 +38,11 @@ function ArticlePage() {
       recordPageView(article.category);
     }
   }, [article]);
-
   const { data: related = [] } = useQuery({
     queryKey: ["articles", "category", article?.category],
     queryFn: () => fetchByCategory(article!.category),
     enabled: !!article,
   });
-
   if (isLoading) {
     return (
       <SiteLayout>
@@ -63,7 +58,6 @@ function ArticlePage() {
       </SiteLayout>
     );
   }
-
   if (!article) {
     return (
       <SiteLayout>
@@ -71,10 +65,8 @@ function ArticlePage() {
       </SiteLayout>
     );
   }
-
   const cat = CATEGORY_MAP[article.category];
   const more = related.filter((a) => a.id !== article.id).slice(0, 3);
-
   return (
     <SiteLayout>
       <article className="mx-auto max-w-3xl px-4 py-8">
@@ -84,7 +76,6 @@ function ArticlePage() {
         >
           <ArrowLeft className="size-4" /> Back to {cat.label}
         </Link>
-
         <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest">
           <span className="rounded bg-primary px-2 py-0.5 text-primary-foreground">
             {cat.label}
@@ -95,12 +86,10 @@ function ArticlePage() {
             </span>
           )}
         </div>
-
         {/* Headline — always bold */}
         <h1 className="mt-3 font-display text-3xl font-black leading-tight sm:text-4xl">
           {article.title}
         </h1>
-
         <div className="mt-3 flex items-center gap-2 border-b border-border pb-5">
           <span className="text-sm text-muted-foreground">Published</span>
           <RelativeTime
@@ -108,16 +97,13 @@ function ArticlePage() {
             className="text-sm font-bold text-foreground"
           />
         </div>
-
         {article.excerpt && (
           <p className="mt-6 font-display text-xl font-medium italic text-foreground/80">
             {article.excerpt}
           </p>
         )}
-
         <ArticleBody article={article} />
       </article>
-
       {more.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-10">
           <h2 className="flex items-center gap-3 font-display text-2xl font-black">
@@ -134,10 +120,8 @@ function ArticlePage() {
     </SiteLayout>
   );
 }
-
 function ArticleBody({ article }: { article: Article }) {
   const blocks = articleBlocks(article);
-
   // New multi-block stories.
   if (blocks.length > 0) {
     return (
@@ -165,7 +149,6 @@ function ArticleBody({ article }: { article: Article }) {
       </div>
     );
   }
-
   // Legacy single-image + text stories.
   return (
     <>
@@ -185,7 +168,6 @@ function ArticleBody({ article }: { article: Article }) {
     </>
   );
 }
-
 function Missing() {
   return (
     <div className="flex flex-col items-center gap-4 px-4 py-24 text-center">

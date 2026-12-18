@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/site-layout";
-
 export const Route = createFileRoute("/trust")({
   head: () => ({
     meta: [
@@ -20,7 +19,6 @@ export const Route = createFileRoute("/trust")({
   }),
   component: TrustPage,
 });
-
 function Section({
   title,
   children,
@@ -37,7 +35,6 @@ function Section({
     </section>
   );
 }
-
 function TrustPage() {
   return (
     <SiteLayout>
@@ -61,7 +58,6 @@ function TrustPage() {
             providers maintain the underlying environment.
           </p>
         </header>
-
         <Section title="Readers stay anonymous">
           <p>
             The Insider is a public news site. Readers do not sign up, log in, or
@@ -70,7 +66,6 @@ function TrustPage() {
             collect reader names, emails, or passwords.
           </p>
         </Section>
-
         <Section title="What we collect">
           <p>
             To understand which stories resonate, we record anonymous view counts
@@ -78,7 +73,6 @@ function TrustPage() {
             timestamp — they are not linked to any individual reader identity.
           </p>
         </Section>
-
         <Section title="Access &amp; authentication">
           <p>
             Editorial publishing is restricted to a single authenticated
@@ -92,7 +86,6 @@ function TrustPage() {
             administrator can upload, change, or remove it.
           </p>
         </Section>
-
         <Section title="Platform &amp; hosting">
           <p>
             The Insider is built and hosted on Lovable Cloud, which provides the
@@ -102,7 +95,6 @@ function TrustPage() {
             the site are served over encrypted HTTPS.
           </p>
         </Section>
-
         <Section title="Data retention &amp; deletion">
           <p>
             Published articles remain available until the administrator chooses to
@@ -111,7 +103,6 @@ function TrustPage() {
             personal reader data to export or delete.
           </p>
         </Section>
-
         <Section title="Reporting a security concern">
           <p>
             If you believe you have found a security or privacy issue, please reach

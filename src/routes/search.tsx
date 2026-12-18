@@ -7,11 +7,9 @@ import { Search, SearchX } from "lucide-react";
 import { searchArticles } from "@/lib/news";
 import { SiteLayout } from "@/components/site/site-layout";
 import { ArticleCard } from "@/components/site/article-card";
-
 const searchSchema = z.object({
   q: fallback(z.string(), "").default(""),
 });
-
 export const Route = createFileRoute("/search")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
@@ -22,18 +20,15 @@ export const Route = createFileRoute("/search")({
   }),
   component: SearchPage,
 });
-
 function SearchPage() {
   const { q } = Route.useSearch();
   const navigate = useNavigate();
   const [input, setInput] = useState(q);
-
   const { data: results = [], isLoading } = useQuery({
     queryKey: ["search", q],
     queryFn: () => searchArticles(q),
     enabled: q.trim().length > 0,
   });
-
   return (
     <SiteLayout>
       <div className="mx-auto max-w-6xl px-4 py-10">
@@ -61,7 +56,6 @@ function SearchPage() {
             Search
           </button>
         </form>
-
         <div className="mt-8">
           {q.trim().length === 0 ? (
             <p className="text-muted-foreground">Type a topic above to find news stories.</p>

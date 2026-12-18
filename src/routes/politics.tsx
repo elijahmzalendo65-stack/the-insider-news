@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CategoryView } from "@/components/site/category-view";
-
 export const Route = createFileRoute("/politics")({
   head: () => ({
     meta: [

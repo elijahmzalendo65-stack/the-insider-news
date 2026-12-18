@@ -28,24 +28,18 @@ export function formatAbsolute(date: Date): string {
   const time = `${hours}:${minutes} ${ampm}`;
   return `${time}, ${ordinal(date.getDate())} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 }
-
 export function formatRelative(input: string | Date): string {
   const date = typeof input === "string" ? new Date(input) : input;
   const diffMs = Date.now() - date.getTime();
   const seconds = Math.max(0, Math.floor(diffMs / 1000));
-
   if (seconds < 1) return "just now";
   if (seconds < 60) return `${seconds} second${seconds === 1 ? "" : "s"} ago`;
-
   const minutes = Math.floor(seconds / 60);
   if (minutes < 60) return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
-
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
-
   return formatAbsolute(date);
 }
-
 /** True while we should keep ticking (under 24h). */
 export function isRecent(input: string | Date): boolean {
   const date = typeof input === "string" ? new Date(input) : input;
